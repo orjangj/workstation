@@ -5,7 +5,7 @@ VAGRANTFILE_API_VERSION = "2"
 
 vm_name = "fedora"
 playbook = ENV['PLAYBOOK'] || "converge.yml"
-tags = ENV['TAGS'] || "never"
+tags = ENV['TAGS']  # unset: run everything
 display = ENV['DISPLAY_CONSOLE'] || false
 
 host_memory = `grep MemTotal /proc/meminfo`.split[1].to_i / 1024
@@ -111,6 +111,6 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
     ansible.compatibility_mode = "2.0"
     ansible.playbook = playbook
     ansible.verbose = "#{ENV['VERBOSE']}"
-    ansible.tags = tags
+    ansible.tags = tags if tags
   end
 end
