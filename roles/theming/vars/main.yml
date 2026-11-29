@@ -3,3 +3,16 @@ theming_qt_packages:
   - kvantum
   - qt5ct
   - qt6ct
+
+theming_icons_dir: "{{ ansible_facts['user_dir'] }}/.icons"
+theming_icon_archives:
+  - name: nordzy-cursors
+    version: "{{ theming_nordzy_cursors_version }}"
+    url: >-
+      https://github.com/guillaumeboehm/Nordzy-cursors/releases/{{ 'latest/download'
+      if theming_nordzy_cursors_version == 'latest' else 'download/' ~ theming_nordzy_cursors_version }}/Nordzy-cursors.tar.gz
+  - name: nordzy-icon
+    version: "{{ theming_nordzy_icon_version }}"
+    url: >-
+      https://github.com/MolassesLover/Nordzy-icon/releases/{{ 'latest/download'
+      if theming_nordzy_icon_version == 'latest' else 'download/' ~ theming_nordzy_icon_version }}/Nordzy.tar.gz

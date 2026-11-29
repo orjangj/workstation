@@ -1,0 +1,5 @@
+---
+nerdfonts_dir: "{{ ansible_facts['user_dir'] }}/.local/share/fonts"
+nerdfonts_url: >-
+  https://github.com/ryanoasis/nerd-fonts/releases/{{ 'latest/download' if nerdfonts_version == 'latest'
+  else 'download/' ~ nerdfonts_version }}

@@ -1,4 +1,5 @@
 ---
+# "latest" installs the newest release once and never updates; pin a tag to get upgrades
 nerdfonts_version: "latest"
 nerdfonts_families:
   - CascadiaCode

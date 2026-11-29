@@ -20,20 +20,25 @@
     dest: "{{ ansible_facts['user_dir'] }}/.themes/Nordic"
     version: "{{ theming_nordic_version }}"
 
-- name: Check if icon themes are already installed
-  ansible.builtin.stat:
-    path: "{{ ansible_facts['user_dir'] }}/.icons/Nordzy-cursors"
-  register: theming_icons_installed
-
+# A marker per archive and version: a version bump installs again
 - name: Install icon and cursor themes
   ansible.builtin.unarchive:
-    src: "{{ item.src }}"
-    dest: "{{ ansible_facts['user_dir'] }}/{{ item.dest }}"
+    src: "{{ item.url }}"
+    dest: "{{ theming_icons_dir }}"
     remote_src: true
-  loop:
-    - { src: "https://github.com/guillaumeboehm/Nordzy-cursors/releases/download/{{ theming_nordzy_cursors_version }}/Nordzy-cursors.tar.gz", dest: ".icons" }
-    - { src: "https://github.com/MolassesLover/Nordzy-icon/releases/download/{{ theming_nordzy_icon_version }}/Nordzy.tar.gz", dest: ".icons" }
-  when: not theming_icons_installed.stat.exists
+    creates: "{{ theming_icons_dir }}/.{{ item.name }}-{{ item.version }}"
+  loop: "{{ theming_icon_archives }}"
+  loop_control:
+    label: "{{ item.name }} {{ item.version }}"
+
+- name: Record installed icon and cursor theme versions
+  ansible.builtin.copy:
+    content: ""
+    dest: "{{ theming_icons_dir }}/.{{ item.name }}-{{ item.version }}"
+    mode: "0644"
+  loop: "{{ theming_icon_archives }}"
+  loop_control:
+    label: "{{ item.name }} {{ item.version }}"
 
 - name: Ensure wallpaper download directory exists
   ansible.builtin.file:

@@ -1,21 +1,29 @@
-# vim: set ft=yaml.ansible:
 ---
 - name: Ensure local fonts directory exists
   ansible.builtin.file:
     state: directory
     mode: "0755"
-    path: "{{ ansible_facts['user_dir'] }}/.local/share/fonts"
+    path: "{{ nerdfonts_dir }}"
 
-- name: Check if nerdfonts are already installed
-  ansible.builtin.stat:
-    path: "{{ ansible_facts['user_dir'] }}/.local/share/fonts/HackNerdFont-Regular.ttf"
-  register: nerdfonts_installed
-
-- name: Install nerdfonts
+# A marker per family and version: a version bump or a new family installs again
+- name: Install Nerd Font families
   ansible.builtin.unarchive:
-    src: "https://github.com/ryanoasis/nerd-fonts/releases/download/{{ nerdfonts_version }}/{{ item }}.zip"
-    dest: "{{ ansible_facts['user_dir'] }}/.local/share/fonts"
+    src: "{{ nerdfonts_url }}/{{ item }}.zip"
+    dest: "{{ nerdfonts_dir }}"
     remote_src: true
+    creates: "{{ nerdfonts_dir }}/.nerdfonts-{{ item }}-{{ nerdfonts_version }}"
   loop: "{{ nerdfonts_families }}"
-  when: not nerdfonts_installed.stat.exists
-  tags: [nerdfonts]
+  register: nerdfonts_install
+
+- name: Record installed Nerd Font versions
+  ansible.builtin.copy:
+    content: ""
+    dest: "{{ nerdfonts_dir }}/.nerdfonts-{{ item }}-{{ nerdfonts_version }}"
+    mode: "0644"
+  loop: "{{ nerdfonts_families }}"
+
+- name: Refresh font cache
+  ansible.builtin.command:
+    cmd: "fc-cache -f {{ nerdfonts_dir }}"
+  changed_when: true
+  when: nerdfonts_install is changed
