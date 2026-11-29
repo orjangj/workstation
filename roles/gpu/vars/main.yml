@@ -9,9 +9,8 @@ gpu_packages_amd:
   - mesa-dri-drivers
   - mesa-vulkan-drivers
   - mesa-va-drivers
-  - mesa-vdpau-drivers
 
 gpu_packages_nvidia:
   - akmod-nvidia
   - xorg-x11-drv-nvidia
-  - nvidia-vaapi-driver
+  - libva-nvidia-driver
