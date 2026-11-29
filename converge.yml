@@ -74,6 +74,8 @@
         dest: "{{ ansible_facts['user_dir'] }}/projects/git/{{ item | basename | replace('.git', '') }}"
         version: "master"
         update: false
+        # Trust github.com on first contact only; a changed key still fails
+        accept_newhostkey: true
       loop:
         - "orjangj/neotest-ctest.git"
         - "orjangj/polar.nvim.git"
