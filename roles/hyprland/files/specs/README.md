@@ -12,6 +12,12 @@ Changes from upstream:
 
 The playbook hashes every file in this directory. When the hash changes, it starts a new build generation (UTC timestamp) and puts it in `%dist`, e.g. `hyprutils-0.14.3-1.fc44.202611181530`. Every package then gets a new NVR and the whole chain is rebuilt in order, so dependents always link against the current libraries. No manual `Release:` bumps are needed.
 
+mock uses ccache (`/var/cache/mock/<chroot>/ccache`, size `hyprland_local_ccache_size`), so when a new generation rebuilds the chain, unchanged sources are cache hits.
+
+## VM builds
+
+The `Vagrantfile` rsyncs the host's `/var/cache/hyprland-rpm` (results, SRPMs, sources and `generation.json`) into the VM on `vagrant up`/`reload`. With the same spec hash the VM picks the host's generation, finds every `success` marker and skips mock. Run `vagrant rsync` before `vagrant provision` to pick up newer host builds. If the specs differ from the host's last build, the VM starts its own generation and builds the chain itself.
+
 ## Updating
 
 1. Edit the spec(s): change `Version:` for a new upstream release, or fix the spec.

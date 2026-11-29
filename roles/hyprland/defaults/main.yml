@@ -10,6 +10,7 @@ hyprland_copr_obsolete:
 
 hyprland_local_dir: /var/cache/hyprland-rpm
 hyprland_local_chroot: "fedora-{{ ansible_facts['distribution_major_version'] }}-{{ ansible_facts['architecture'] }}"
+hyprland_local_ccache_size: "5G"
 
 # Build order matters: each package may only depend on packages above it
 hyprland_local_specs:

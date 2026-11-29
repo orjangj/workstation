@@ -111,8 +111,14 @@ VERBOSE=v vagrant up
 # Launch graphical console
 DISPLAY_CONSOLE=1 vagrant up
 
+# Attach to the display of a running VM
+virt-viewer --connect qemu:///system --attach workstation_fedora
+
+# Copy newer host Hyprland builds into the VM before provisioning
+vagrant rsync
+
 # Tear down
 vagrant destroy
 ```
 
-The VM automatically uses half the host's RAM and CPU cores, with a 40GB disk and SPICE graphics.
+The VM automatically uses half the host's RAM and CPU cores, with a 40GB disk and SPICE graphics. If the host has built the Hyprland stack (`/var/cache/hyprland-rpm`), the VM reuses those builds instead of running mock; see `roles/hyprland/files/specs/README.md`.

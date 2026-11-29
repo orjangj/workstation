@@ -30,6 +30,17 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
   config.ssh.insert_key = false
   config.vm.synced_folder ".", "/vagrant", disabled: true
 
+  # Reuse the host's Hyprland mock builds (hyprland_local_dir). generation.json
+  # comes along, so the VM resolves the same NVRs and skips every build that
+  # has a success marker. Synced on up/reload; run `vagrant rsync` before
+  # `vagrant provision` to pick up newer host builds.
+  hyprland_rpm_dir = "/var/cache/hyprland-rpm"
+  if File.directory?(hyprland_rpm_dir)
+    config.vm.synced_folder hyprland_rpm_dir, hyprland_rpm_dir, type: "rsync",
+      owner: "vagrant", group: "vagrant",
+      rsync__args: ["--archive", "--delete", "--copy-links"]  # no -z: RPMs are compressed
+  end
+
   config.vm.define :fedora do |fedora|
     fedora.vm.box = "fedora/44-cloud-base"
     fedora.vm.box_url = "https://download.fedoraproject.org/pub/fedora/linux/releases/44/Cloud/x86_64/images/Fedora-Cloud-Base-Vagrant-libvirt-44-1.7.x86_64.vagrant.libvirt.box"

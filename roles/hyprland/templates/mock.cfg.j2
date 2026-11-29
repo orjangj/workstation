@@ -2,6 +2,14 @@ include('/etc/mock/{{ hyprland_local_chroot }}.cfg')
 
 config_opts['macros']['%dist'] = '{{ hyprland_local_dist }}'
 
+# Every new generation rebuilds the whole chain; ccache turns unchanged
+# sources into cache hits. The cache lives under /var/cache/mock and survives
+# between runs. hashdir off keeps the build directory out of the cache key.
+config_opts['plugin_conf']['ccache_enable'] = True
+config_opts['plugin_conf']['ccache_opts']['max_cache_size'] = '{{ hyprland_local_ccache_size }}'
+config_opts['plugin_conf']['ccache_opts']['compress'] = True
+config_opts['plugin_conf']['ccache_opts']['hashdir'] = False
+
 # Prefer earlier chain results over same-name packages in the Fedora repos
 config_opts['dnf.conf'] += """
 [hyprland-local]
