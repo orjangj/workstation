@@ -5,12 +5,6 @@
     name: "{{ virtualization_libvirt_packages }}"
     state: present
 
-- name: Ensure libvirt daemon is enabled on boot
-  become: true
-  ansible.builtin.service:
-    name: libvirtd
-    enabled: true
-
 - name: "Ensure libvirt group includes {{ virtualization_user }}"
   become: true
   ansible.builtin.user:
