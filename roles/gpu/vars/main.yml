@@ -2,8 +2,7 @@
 gpu_packages_intel:
   - mesa-dri-drivers
   - mesa-vulkan-drivers
-  - intel-media-driver
-  - libva-intel-driver
+  - intel-media-driver  # iHD, Broadwell and newer (RPM Fusion nonfree)
 
 gpu_packages_amd:
   - mesa-dri-drivers
