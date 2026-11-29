@@ -1,8 +1,4 @@
 ---
 polkit_packages:
-  Archlinux:
-    - polkit
-    - polkit-kde-agent
-  Fedora:
-    - polkit
-    - polkit-kde
+  - polkit
+  - polkit-kde

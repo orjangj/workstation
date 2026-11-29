@@ -1,8 +1,8 @@
 ---
 - name: Ensure Qt theming packages are installed
   become: true
-  ansible.builtin.package:
-    name: "{{ theming_qt_packages[ansible_distribution] }}"
+  ansible.builtin.dnf:
+    name: "{{ theming_qt_packages }}"
     state: present
 
 - name: Ensure local directories exist

@@ -6,7 +6,7 @@
 
 - name: Ensure RPM build tools are installed
   become: true
-  ansible.builtin.package:
+  ansible.builtin.dnf:
     name:
       - mock
       - rpm-build

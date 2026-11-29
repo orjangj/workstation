@@ -1,8 +1,8 @@
 ---
 - name: Ensure XDG packages are installed
   become: true
-  ansible.builtin.package:
-    name: "{{ xdg_packages[ansible_distribution] }}"
+  ansible.builtin.dnf:
+    name: "{{ xdg_packages }}"
     state: present
 
 - name: Ensure XDG user directories are created

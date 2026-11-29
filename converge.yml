@@ -5,7 +5,7 @@
   hosts: all
 
   vars_files:
-    - vars/packagegroups.yml
+    - vars/packages.yml
     - vars/configs.yml
 
   pre_tasks:
@@ -17,6 +17,12 @@
           - hardware
       tags: [always]
 
+    - name: Ensure the host runs Fedora
+      ansible.builtin.assert:
+        that: ansible_distribution == "Fedora"
+        fail_msg: "Only Fedora is supported, found {{ ansible_distribution }}"
+      tags: [always]
+
     - name: Optimize DNF configuration
       become: true
       ansible.builtin.blockinfile:
@@ -24,13 +30,12 @@
         block: |
           max_parallel_downloads=10
           fastestmirror=True
-      when: ansible_distribution == "Fedora"
       tags: [always]
 
     - name: "Ensure package dependencies are installed"
       become: true
-      ansible.builtin.package:
-        name: "{{ packagegroup[ansible_distribution] + packagegroup.common }}"
+      ansible.builtin.dnf:
+        name: "{{ base_packages }}"
         state: present
       tags: [package]
 

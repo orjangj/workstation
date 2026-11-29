@@ -1,8 +1,8 @@
 ---
 - name: Ensure build dependencies are installed
   become: true
-  ansible.builtin.package:
-    name: "{{ neovim_build_dependencies[ansible_distribution] }}"
+  ansible.builtin.dnf:
+    name: "{{ neovim_build_dependencies }}"
     state: present
 
 - name: Checkout repository

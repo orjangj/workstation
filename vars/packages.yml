@@ -1,0 +1,36 @@
+---
+base_packages:
+  - bat
+  - btop
+  - cargo
+  - coreutils
+  - curl
+  - direnv
+  - fastfetch
+  - fd-find
+  - firefox
+  - fzf
+  - gh
+  - git
+  - git-clang-format
+  - google-noto-emoji-fonts
+  - gzip
+  - ImageMagick
+  - jq
+  - man-db
+  - nnn
+  - npm
+  - openssl
+  - python3
+  - python3-setuptools
+  - ripgrep
+  - rsync
+  - tar
+  - tio
+  - tldr
+  - tmux
+  - tokei
+  - tree
+  - unzip
+  - wget
+  - zathura

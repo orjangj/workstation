@@ -1,8 +1,8 @@
 ---
 - name: "Ensure dependencies are installed"
   become: true
-  ansible.builtin.package:
-    name: "{{ renode_dependencies[ansible_distribution] }}"
+  ansible.builtin.dnf:
+    name: "{{ renode_dependencies }}"
     state: present
 
 - name: Ensure renode install directory exists

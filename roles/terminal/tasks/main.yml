@@ -1,8 +1,8 @@
 ---
 - name: Ensure terminal emulators are installed
   become: true
-  ansible.builtin.package:
-    name: "{{ terminal_packages[ansible_distribution] }}"
+  ansible.builtin.dnf:
+    name: "{{ terminal_packages }}"
     state: present
 
 - name: Configure shell

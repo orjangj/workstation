@@ -1,7 +1,7 @@
 ---
 - name: Ensure dnf copr plugin is installed
   become: true
-  ansible.builtin.package:
+  ansible.builtin.dnf:
     name: dnf-plugins-core
     state: present
 
@@ -18,6 +18,6 @@
 
 - name: Ensure Hyprland is installed (from COPR)
   become: true
-  ansible.builtin.package:
+  ansible.builtin.dnf:
     name: hyprland
     state: present

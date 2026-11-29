@@ -3,7 +3,7 @@
 
 VAGRANTFILE_API_VERSION = "2"
 
-distro = ENV['VM_DISTRO'] || "fedora"
+vm_name = "fedora"
 playbook = ENV['PLAYBOOK'] || "converge.yml"
 tags = ENV['TAGS'] || "never"
 display = ENV['DISPLAY_CONSOLE'] || false
@@ -26,21 +26,12 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
   config.ssh.insert_key = false
   config.vm.synced_folder ".", "/vagrant", disabled: true
 
-  case distro
-  when "archlinux"
-    config.vm.define :archlinux do |archlinux|
-      config.vm.box = "archlinux/archlinux"
-    end
-    # Ensure python3 is installed before running ansible provisioner
-    config.vm.provision "shell", inline: "pacman -Syy --needed --noconfirm python3"
-  when "fedora"
-    config.vm.define :fedora do |fedora|
-      config.vm.box = "fedora/43-cloud-base"
-      config.vm.box_url = "https://download.fedoraproject.org/pub/fedora/linux/releases/43/Cloud/x86_64/images/Fedora-Cloud-Base-Vagrant-libvirt-43-1.6.x86_64.vagrant.libvirt.box"
-    end
+  config.vm.define :fedora do |fedora|
+    fedora.vm.box = "fedora/43-cloud-base"
+    fedora.vm.box_url = "https://download.fedoraproject.org/pub/fedora/linux/releases/43/Cloud/x86_64/images/Fedora-Cloud-Base-Vagrant-libvirt-43-1.6.x86_64.vagrant.libvirt.box"
   end
 
-  config.vm.hostname = distro
+  config.vm.hostname = vm_name
 
   # REF: https://vagrant-libvirt.github.io/vagrant-libvirt/configuration.html
   config.vm.provider :libvirt do |v|
@@ -70,19 +61,19 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
   if render_node
     config.trigger.before :"VagrantPlugins::ProviderLibvirt::Action::StartDomain", type: :action do |trigger|
       trigger.info = "Pinning SPICE GL render node to #{render_node}"
-      trigger.run = { inline: "virt-xml --connect qemu:///system workstation_#{distro} --edit --graphics gl.enable=yes,gl.rendernode=#{render_node}" }
+      trigger.run = { inline: "virt-xml --connect qemu:///system workstation_#{vm_name} --edit --graphics gl.enable=yes,gl.rendernode=#{render_node}" }
     end
   end
 
   if display
     config.trigger.before :up do |trigger|
       trigger.info = "Initializing graphical console"
-      trigger.run = { inline: "bash -c 'virt-viewer --wait --connect qemu:///system --attach workstation_#{distro} &'" }
+      trigger.run = { inline: "bash -c 'virt-viewer --wait --connect qemu:///system --attach workstation_#{vm_name} &'" }
     end
 
     config.trigger.after :reload do |trigger|
       trigger.info = "Reconnecting graphical console"
-      trigger.run = { inline: "bash -c 'virt-viewer --wait --connect qemu:///system --attach workstation_#{distro} &'" }
+      trigger.run = { inline: "bash -c 'virt-viewer --wait --connect qemu:///system --attach workstation_#{vm_name} &'" }
     end
   end
 

@@ -1,15 +1,14 @@
 # Workstation
 
-Ansible-based provisioning for a Hyprland development workstation. Takes a minimal Arch Linux or Fedora install to a fully working desktop environment with development tools, theming, and system services configured.
+Ansible-based provisioning for a Hyprland development workstation. Takes a minimal Fedora install to a fully working desktop environment with development tools, theming, and system services configured.
 
 ## Supported Distributions
 
-- Arch Linux
-- Fedora 43+
+Fedora 43+ only. The playbook stops on any other distribution.
 
 ## Prerequisites
 
-A minimal install of Arch Linux or Fedora with a user account and network access. DNF parallel downloads and fastest mirror are configured automatically by the playbook.
+A minimal Fedora install with a user account and network access. DNF parallel downloads and fastest mirror are configured automatically by the playbook.
 
 ## Quick Start
 
@@ -45,7 +44,7 @@ ansible.cfg               Ansible configuration
 inventory                 Localhost inventory
 Vagrantfile               VM testing configuration
 vars/
-  packagegroups.yml       Distribution-specific packages
+  packages.yml            Base packages
   configs.yml             Pinned versions and configuration
 roles/
   <role>/
@@ -65,7 +64,7 @@ roles/
 | gpu | Auto-detect GPU vendor (Intel/AMD/NVIDIA) and install drivers |
 | firewall | firewalld |
 | storage | SSD TRIM timer and zram compressed swap |
-| power | Power profile management (power-profiles-daemon / tuned) |
+| power | Power profile management (tuned) |
 | hyprland | Hyprland compositor with ecosystem tools (hypridle, hyprlock, hyprpaper, waybar, wofi, etc.) |
 | terminal | Terminal emulators (kitty, foot) and shell configuration (bash/zsh) |
 | virtualization | QEMU/KVM with virt-manager, Vagrant, Podman, quickemu |
@@ -84,7 +83,7 @@ roles/
 
 Global configuration lives in two files under `vars/`:
 
-- **`vars/packagegroups.yml`** — Distribution-specific and common packages
+- **`vars/packages.yml`** — Base packages
 - **`vars/configs.yml`** — Pinned tool versions, dotfiles repo URL, wallpaper sources, theme versions
 
 Role defaults can be overridden in `vars/configs.yml`. For example:
@@ -100,11 +99,8 @@ theming_nordzy_cursors_version: "v2.4.0"
 The project includes a Vagrantfile for testing in a VM using the libvirt provider.
 
 ```bash
-# Spin up a Fedora VM (default)
-VM_DISTRO=fedora vagrant up
-
-# Spin up an Arch Linux VM
-VM_DISTRO=archlinux vagrant up
+# Spin up a Fedora VM
+vagrant up
 
 # Run specific roles
 TAGS=gpu,theming,sddm vagrant provision

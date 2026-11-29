@@ -1,7 +1,7 @@
 ---
 - name: Ensure pciutils is installed
   become: true
-  ansible.builtin.package:
+  ansible.builtin.dnf:
     name: pciutils
     state: present
 
@@ -18,7 +18,7 @@
     gpu_vendor_amd: "{{ 'AMD/ATI' in gpu_lspci_output.stdout }}"
     gpu_vendor_nvidia: "{{ 'NVIDIA' in gpu_lspci_output.stdout }}"
 
-- name: Ensure RPM Fusion is enabled (Fedora + NVIDIA)
+- name: Ensure RPM Fusion is enabled (NVIDIA)
   become: true
   ansible.builtin.dnf:
     name:
@@ -26,27 +26,25 @@
       - "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-{{ ansible_distribution_major_version }}.noarch.rpm"
     state: present
     disable_gpg_check: true
-  when:
-    - gpu_vendor_nvidia
-    - ansible_distribution == "Fedora"
+  when: gpu_vendor_nvidia
 
 - name: Ensure Intel GPU drivers are installed
   become: true
-  ansible.builtin.package:
-    name: "{{ gpu_packages_intel[ansible_distribution] }}"
+  ansible.builtin.dnf:
+    name: "{{ gpu_packages_intel }}"
     state: present
   when: gpu_vendor_intel
 
 - name: Ensure AMD GPU drivers are installed
   become: true
-  ansible.builtin.package:
-    name: "{{ gpu_packages_amd[ansible_distribution] }}"
+  ansible.builtin.dnf:
+    name: "{{ gpu_packages_amd }}"
     state: present
   when: gpu_vendor_amd
 
 - name: Ensure NVIDIA GPU drivers are installed
   become: true
-  ansible.builtin.package:
-    name: "{{ gpu_packages_nvidia[ansible_distribution] }}"
+  ansible.builtin.dnf:
+    name: "{{ gpu_packages_nvidia }}"
     state: present
   when: gpu_vendor_nvidia

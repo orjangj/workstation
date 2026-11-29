@@ -1,8 +1,8 @@
 ---
 - name: Ensure firewalld is installed
   become: true
-  ansible.builtin.package:
-    name: "{{ firewall_packages[ansible_distribution] }}"
+  ansible.builtin.dnf:
+    name: "{{ firewall_packages }}"
     state: present
 
 - name: Ensure firewalld is enabled on boot

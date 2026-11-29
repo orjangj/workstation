@@ -1,7 +1,7 @@
 ---
 - name: Ensure zsh is installed
   become: true
-  ansible.builtin.package:
+  ansible.builtin.dnf:
     name:
       - zsh
       - zsh-completions

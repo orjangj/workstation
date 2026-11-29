@@ -1,6 +1,3 @@
 ---
 firewall_packages:
-  Archlinux:
-    - firewalld
-  Fedora:
-    - firewalld
+  - firewalld

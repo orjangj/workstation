@@ -1,8 +1,4 @@
+---
 bluetooth_packages:
-  Archlinux:
-    - bluez
-    - bluez-utils
-    - bluez-tools
-  Fedora:
-    - bluez
-    - bluez-tools
+  - bluez
+  - bluez-tools

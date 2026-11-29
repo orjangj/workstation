@@ -4,6 +4,6 @@
 
 - name: Ensure virtualization tools are installed
   become: true
-  ansible.builtin.package:
-    name: "{{ virtualization_packages[ansible_distribution] }}"
+  ansible.builtin.dnf:
+    name: "{{ virtualization_packages }}"
     state: present

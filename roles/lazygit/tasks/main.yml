@@ -1,8 +1,8 @@
 ---
 - name: Ensure dependencies are installed
   become: true
-  ansible.builtin.package:
-    name: "{{ lazygit_packages[ansible_distribution] }}"
+  ansible.builtin.dnf:
+    name: "{{ lazygit_packages }}"
     state: present
   register: dependencies
 

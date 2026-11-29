@@ -1,13 +1,11 @@
 #!/bin/bash
+set -euo pipefail
 
 distro=$(. /etc/os-release && echo "$ID")
 
-case $distro in
-  archlinux)
-    sudo pacman -S ansible git github-cli pciutils python vim
-    ;;
-  fedora)
-    sudo dnf install ansible gh git python3
-    ;;
-esac
+if [[ $distro != fedora ]]; then
+  echo "Only Fedora is supported, found '$distro'" >&2
+  exit 1
+fi
 
+sudo dnf install ansible gh git python3

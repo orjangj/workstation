@@ -1,5 +1,5 @@
 ---
-# Fedora only: "local" builds the stack from files/specs with mock, "copr" uses hyprland_copr_repo
+# "local" builds the stack from files/specs with mock, "copr" uses hyprland_copr_repo
 hyprland_source: local
 
 hyprland_copr_repo: "sdegler/hyprland"

@@ -1,8 +1,8 @@
 ---
 - name: Ensure SDDM packages are installed
   become: true
-  ansible.builtin.package:
-    name: "{{ sddm_packages[ansible_distribution] }}"
+  ansible.builtin.dnf:
+    name: "{{ sddm_packages }}"
     state: present
 
 - name: Ensure wayland-sessions directory exists

@@ -1,15 +1,6 @@
 ---
 - name: Ensure PipeWire and utilities are installed
   become: true
-  ansible.builtin.package:
-    name: "{{ audio_packages[ansible_distribution] }}"
+  ansible.builtin.dnf:
+    name: "{{ audio_packages }}"
     state: present
-
-- name: Ensure Intel audio firmware is installed
-  become: true
-  ansible.builtin.package:
-    name: sof-firmware
-    state: present
-  when:
-    - ansible_distribution == "Archlinux"
-    - "'GenuineIntel' in ansible_processor"
