@@ -17,7 +17,7 @@
 - name: Ensure user is in the mock group
   become: true
   ansible.builtin.user:
-    name: "{{ ansible_user_id }}"
+    name: "{{ ansible_facts['user_id'] }}"
     groups: mock
     append: true
 
@@ -26,8 +26,8 @@
   ansible.builtin.file:
     path: "{{ hyprland_local_dir }}/{{ item }}"
     state: directory
-    owner: "{{ ansible_user_id }}"
-    group: "{{ ansible_user_gid }}"
+    owner: "{{ ansible_facts['user_id'] }}"
+    group: "{{ ansible_facts['user_gid'] }}"
     mode: "0755"
   loop:
     - sources
@@ -149,7 +149,7 @@
 # A full build from scratch takes a long time.
 - name: Build RPMs with mock
   become: true
-  become_user: "{{ ansible_user_id }}"  # fresh login picks up the mock group
+  become_user: "{{ ansible_facts['user_id'] }}"  # fresh login picks up the mock group
   ansible.builtin.command:
     argv: "{{ ['mock', '--chain', '-r', hyprland_local_dir ~ '/mock/' ~ hyprland_local_chroot ~ '.cfg',
                '--localrepo', hyprland_local_dir ~ '/repo']

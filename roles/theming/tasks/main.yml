@@ -9,7 +9,7 @@
   ansible.builtin.file:
     state: directory
     mode: "0755"
-    path: "{{ ansible_user_dir }}/{{ item }}"
+    path: "{{ ansible_facts['user_dir'] }}/{{ item }}"
   loop:
     - ".themes"
     - ".icons"
@@ -17,18 +17,18 @@
 - name: Clone Nordic theme
   ansible.builtin.git:
     repo: https://github.com/EliverLara/Nordic.git
-    dest: "{{ ansible_user_dir }}/.themes/Nordic"
+    dest: "{{ ansible_facts['user_dir'] }}/.themes/Nordic"
     version: "{{ theming_nordic_version }}"
 
 - name: Check if icon themes are already installed
   ansible.builtin.stat:
-    path: "{{ ansible_user_dir }}/.icons/Nordzy-cursors"
+    path: "{{ ansible_facts['user_dir'] }}/.icons/Nordzy-cursors"
   register: icons_installed
 
 - name: Install icon and cursor themes
   ansible.builtin.unarchive:
     src: "{{ item.src }}"
-    dest: "{{ ansible_user_dir }}/{{ item.dest }}"
+    dest: "{{ ansible_facts['user_dir'] }}/{{ item.dest }}"
     remote_src: true
   loop:
     - { src: "https://github.com/guillaumeboehm/Nordzy-cursors/releases/download/{{ theming_nordzy_cursors_version }}/Nordzy-cursors.tar.gz", dest: ".icons" }

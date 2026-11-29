@@ -54,11 +54,11 @@ Each role lives in `roles/<name>/` with standard Ansible structure (`tasks/main.
 
 ### Key Patterns
 
-- **Fedora only**: `converge.yml` asserts `ansible_distribution == "Fedora"`. Tasks use `ansible.builtin.dnf`; role package lists are flat lists in `vars/main.yml`
+- **Fedora only**: `converge.yml` asserts `ansible_facts['distribution'] == "Fedora"`. Tasks use `ansible.builtin.dnf`; role package lists are flat lists in `vars/main.yml`
 - **Self-contained roles**: Each role owns all its packages and dependencies
 - **Hyprland**: Fedora does not ship Hyprland. `hyprland_source: local` (default) builds the stack with mock from vendored spec files in `roles/hyprland/files/specs/` into a local dnf repo; `hyprland_source: copr` uses `hyprland_copr_repo`
 - **Source compilation**: Some tools (neovim, lazygit) can optionally be built from source and installed to `~/.local/`
-- **User-aware paths**: Uses `ansible_user_dir` and `ansible_user_id`; distinguishes vagrant test users from real users for git clone URLs (HTTPS vs SSH)
+- **User-aware paths**: Uses `ansible_facts['user_dir']` and `ansible_facts['user_id']` (`inject_facts_as_vars = false`, so bare `ansible_*` facts are undefined); distinguishes vagrant test users from real users for git clone URLs (HTTPS vs SSH)
 - **Idempotent tasks**: All tasks designed to be safely re-run
 - **Variable namespacing**: Role variables are prefixed with `<role_name>_`
 

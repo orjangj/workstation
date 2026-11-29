@@ -1,2 +1,2 @@
 ---
-virtualization_user: "{{ ansible_user_id }}"
+virtualization_user: "{{ ansible_facts['user_id'] }}"

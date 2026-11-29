@@ -19,8 +19,8 @@
 
     - name: Ensure the host runs Fedora
       ansible.builtin.assert:
-        that: ansible_distribution == "Fedora"
-        fail_msg: "Only Fedora is supported, found {{ ansible_distribution }}"
+        that: ansible_facts['distribution'] == "Fedora"
+        fail_msg: "Only Fedora is supported, found {{ ansible_facts['distribution'] }}"
       tags: [always]
 
     - name: Optimize DNF configuration
@@ -65,9 +65,9 @@
   tasks:
     - name: Clone personal git projects
       ansible.builtin.git:
-        repo: "{{ 'https://github.com/' if ansible_user_id == 'vagrant' else 'git@github.com:' }}{{ item }}"
+        repo: "{{ 'https://github.com/' if ansible_facts['user_id'] == 'vagrant' else 'git@github.com:' }}{{ item }}"
         depth: 1
-        dest: "{{ ansible_user_dir }}/projects/git/{{ item | basename | replace('.git', '') }}"
+        dest: "{{ ansible_facts['user_dir'] }}/projects/git/{{ item | basename | replace('.git', '') }}"
         version: "master"
         update: false
       loop:
