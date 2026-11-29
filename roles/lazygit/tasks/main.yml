@@ -4,7 +4,7 @@
   ansible.builtin.dnf:
     name: "{{ lazygit_packages }}"
     state: present
-  register: dependencies
+  register: lazygit_dependencies
 
 - name: Checkout repository
   ansible.builtin.git:
@@ -12,19 +12,19 @@
     depth: 1
     dest: "{{ lazygit_clone_dir }}/lazygit"
     version: "{{ lazygit_version }}"
-  register: clone
+  register: lazygit_clone
 
 - name: Compile
   ansible.builtin.command:
     chdir: "{{ lazygit_clone_dir }}/lazygit"
     cmd: "go build"
-  register: compile
+  register: lazygit_compile
   changed_when: true
-  when: clone.changed or dependencies.changed
+  when: lazygit_clone.changed or lazygit_dependencies.changed
 
 - name: Install
   ansible.builtin.command:
     chdir: "{{ lazygit_clone_dir }}/lazygit"
     cmd: "go install"
   changed_when: true
-  when: compile.changed
+  when: lazygit_compile.changed

@@ -23,7 +23,7 @@
 - name: Check if icon themes are already installed
   ansible.builtin.stat:
     path: "{{ ansible_facts['user_dir'] }}/.icons/Nordzy-cursors"
-  register: icons_installed
+  register: theming_icons_installed
 
 - name: Install icon and cursor themes
   ansible.builtin.unarchive:
@@ -33,7 +33,7 @@
   loop:
     - { src: "https://github.com/guillaumeboehm/Nordzy-cursors/releases/download/{{ theming_nordzy_cursors_version }}/Nordzy-cursors.tar.gz", dest: ".icons" }
     - { src: "https://github.com/MolassesLover/Nordzy-icon/releases/download/{{ theming_nordzy_icon_version }}/Nordzy.tar.gz", dest: ".icons" }
-  when: not icons_installed.stat.exists
+  when: not theming_icons_installed.stat.exists
 
 - name: Ensure wallpaper download directory exists
   ansible.builtin.file:
@@ -41,7 +41,7 @@
     state: directory
     mode: "0755"
 
-- name: Download wallpaper sources
+- name: Download wallpaper sources  # noqa: latest[git] - wallpapers track the default branch
   ansible.builtin.git:
     repo: "{{ item }}"
     depth: 1

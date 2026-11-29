@@ -1,0 +1,8 @@
+---
+skip_list:
+  # Build-and-install steps chained with `when: <register>.changed` read better
+  # inline than split into handlers
+  - no-handler
+exclude_paths:
+  - .vagrant/
+  - roles/hyprland/files/specs/

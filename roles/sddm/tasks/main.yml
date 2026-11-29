@@ -15,7 +15,7 @@
 - name: Check if Hyprland session file exists
   ansible.builtin.stat:
     path: /usr/share/wayland-sessions/hyprland.desktop
-  register: hyprland_session
+  register: sddm_hyprland_session
 
 - name: Ensure Hyprland session file exists
   become: true
@@ -28,7 +28,7 @@
       Comment=An intelligent dynamic tiling Wayland compositor
       Exec=Hyprland
       Type=Application
-  when: not hyprland_session.stat.exists
+  when: not sddm_hyprland_session.stat.exists
 
 - name: Clone sddm-astronaut-theme
   become: true
@@ -62,7 +62,7 @@
     cmd: systemctl set-default graphical.target
   changed_when: false
 
-- name: Ensure SDDM service is enabled on boot
+- name: Ensure SDDM service is enabled on boot  # noqa: command-instead-of-module - --force replaces another display manager's display-manager.service alias
   become: true
   ansible.builtin.command:
     cmd: systemctl enable sddm --force

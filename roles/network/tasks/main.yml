@@ -8,7 +8,7 @@
 - name: Ensure other network managing services are disabled on boot
   become: true
   ansible.builtin.service:
-    name: "{{ item }}"
+    name: "{{ item }}"
     enabled: false
   loop:
     - "systemd-networkd"

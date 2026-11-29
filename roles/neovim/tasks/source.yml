@@ -11,7 +11,7 @@
     depth: 1
     dest: "{{ neovim_clone_dir }}/neovim"
     version: "{{ neovim_version }}"
-  register: clone
+  register: neovim_clone
 
 - name: Compile
   community.general.make:
@@ -19,11 +19,11 @@
     params:
       CMAKE_BUILD_TYPE: RelWithDebInfo
       CMAKE_INSTALL_PREFIX: "{{ ansible_facts['user_dir'] }}/.local"
-  register: compile
-  when: clone.changed
+  register: neovim_compile
+  when: neovim_clone.changed
 
 - name: Install
   community.general.make:
     chdir: "{{ neovim_clone_dir }}/neovim"
     target: "install"
-  when: compile.changed
+  when: neovim_compile.changed

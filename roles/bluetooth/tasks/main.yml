@@ -2,7 +2,7 @@
 - name: Ensure BlueZ and utilities are installed
   become: true
   ansible.builtin.dnf:
-    name: "{{ bluetooth_packages }}"
+    name: "{{ bluetooth_packages }}"
     state: present
 
 - name: Ensure bluetooth service is enabled on boot

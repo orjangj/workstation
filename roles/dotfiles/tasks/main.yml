@@ -1,21 +1,20 @@
 ---
 - name: "Clone dotfiles bare repository"
   ansible.builtin.git:
-    repo: "{{ dotfiles_repo }}"
+    repo: "{{ dotfiles_repo }}"
     bare: true
     dest: "{{ dotfiles_repo_dest }}"
     version: "{{ dotfiles_version }}"
-  register: repo
+  register: dotfiles_clone
 
-- name: "Ensure bare repository contents are present"
+- name: "Ensure bare repository contents are present"  # noqa: command-instead-of-module - git module cannot check out a bare repo into a separate work tree
   ansible.builtin.command:
     cmd: "/usr/bin/git --git-dir={{ dotfiles_repo_dest }} --work-tree={{ dotfiles_work_tree }} checkout -f"
   changed_when: true
-  when: repo.changed
+  when: dotfiles_clone.changed
 
-- name: "Ensure untracked config files do not show"
+- name: "Ensure untracked config files do not show"  # noqa: command-instead-of-module - git module has no config support
   ansible.builtin.command:
     cmd: "/usr/bin/git --git-dir={{ dotfiles_repo_dest }} --work-tree={{ dotfiles_work_tree }} config --local status.showUntrackedFiles no"
   changed_when: false
-  when: repo.changed
-
+  when: dotfiles_clone.changed

@@ -7,7 +7,8 @@
 
 - name: Gather VGA/3D controller information
   ansible.builtin.shell:
-    cmd: lspci -nn | grep -E 'VGA|3D|Display'
+    cmd: set -o pipefail && lspci -nn | grep -E 'VGA|3D|Display'
+    executable: /bin/bash
   register: gpu_lspci_output
   changed_when: false
   failed_when: false
