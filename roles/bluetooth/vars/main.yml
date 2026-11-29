@@ -1,4 +1,3 @@
 ---
 bluetooth_packages:
   - bluez
-  - bluez-tools

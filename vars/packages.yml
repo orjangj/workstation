@@ -2,7 +2,6 @@
 base_packages:
   - bat
   - btop
-  - cargo
   - coreutils
   - curl
   - direnv
@@ -23,7 +22,6 @@ base_packages:
   - npm
   - openssl
   - python3
-  - python3-setuptools
   - ripgrep
   - rsync
   - tar

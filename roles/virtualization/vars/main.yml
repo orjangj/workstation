@@ -1,7 +1,6 @@
 ---
 virtualization_libvirt_packages:
   - "@virtualization"
-  - libvirt-devel
 
 virtualization_packages:
   - podman

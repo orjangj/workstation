@@ -1,12 +1,10 @@
 ---
 audio_packages:
   - alsa-utils
-  - pamixer
   - pavucontrol
   - pipewire
   - pipewire-alsa
   - pipewire-gstreamer
   # - pipewire-plugin-jack  # results in conflict?
   - pipewire-pulseaudio
-  - playerctl
   - wireplumber

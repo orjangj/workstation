@@ -1,5 +1,4 @@
 ---
 power_packages:
-  - acpi
   - tuned
   - tuned-ppd

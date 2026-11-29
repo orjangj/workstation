@@ -1,7 +1,6 @@
 ---
 neovim_packages:
   - neovim
-  - python3-neovim
   # External tools the Neovim config (dotfiles) calls; Mason installs the LSP servers
   - tree-sitter-cli     # nvim-treesitter (main) compiles parsers with it
   - hadolint            # none-ls Dockerfile diagnostics

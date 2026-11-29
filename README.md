@@ -77,9 +77,9 @@ roles/
 | Role | Description |
 |------|-------------|
 | hardware | Base hardware support (firmware, sensors, diagnostics) |
-| network | NetworkManager and applet |
+| network | NetworkManager |
 | bluetooth | BlueZ bluetooth stack |
-| audio | PipeWire audio stack with ALSA, PulseAudio compatibility, and media controls |
+| audio | PipeWire audio stack with ALSA and PulseAudio compatibility |
 | gpu | Auto-detect GPU vendor (Intel/AMD/NVIDIA) and install drivers |
 | firewall | firewalld |
 | storage | SSD TRIM timer and zram compressed swap |
@@ -91,7 +91,7 @@ roles/
 | neovim | Neovim and the external tools its config uses |
 | nerdfonts | Nerd Font families |
 | dotfiles | Deploy dotfiles via bare git repository (first run only; pull updates yourself) |
-| theming | Nordic GTK/Qt themes, Nordzy icons and cursors, wallpapers |
+| theming | Nordic GTK theme, Nordzy icons and cursors, Rubik font, wallpapers |
 | polkit | polkit authentication agent |
 | xdg | XDG desktop portals and user directories |
 | sddm | SDDM display manager with Hyprland session and the nordlock theme (styled like hyprlock) |
