@@ -88,7 +88,7 @@ roles/
 | terminal | Terminal emulators (kitty, foot) and shell configuration (bash/zsh) |
 | virtualization | QEMU/KVM with virt-manager, Vagrant, Podman, quickemu |
 | devtools | C/C++ and embedded development tools |
-| neovim | Neovim (package or source install) |
+| neovim | Neovim and the external tools its config uses |
 | nerdfonts | Nerd Font families |
 | dotfiles | Deploy dotfiles via bare git repository (first run only; pull updates yourself) |
 | theming | Nordic GTK/Qt themes, Nordzy icons and cursors, wallpapers |
@@ -115,7 +115,6 @@ Settings worth knowing:
 | Variable | Default | Effect |
 |----------|---------|--------|
 | `hyprland_source` | `local` | `local` builds the Hyprland stack with mock; `copr` installs from `hyprland_copr_repo` |
-| `neovim_install_method` | `package` | `source` builds `neovim_version` into `~/.local` |
 | `terminal_shell` | `bash` | Login shell: `bash` or `zsh` |
 | `sddm_astronaut_flavor` | `astronaut` | Theme flavor, see [sddm-astronaut-theme](https://github.com/Keyitdev/sddm-astronaut-theme) |
 | `nerdfonts_version`, `theming_nordzy_*_version` | `latest` | `latest` installs once and never updates; pin a tag to get upgrades |

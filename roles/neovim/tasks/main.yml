@@ -1,8 +1,6 @@
 ---
-- name: Install Neovim from package
-  ansible.builtin.include_tasks: package.yml
-  when: neovim_install_method == "package"
-
-- name: Install Neovim from source
-  ansible.builtin.include_tasks: source.yml
-  when: neovim_install_method == "source"
+- name: Ensure Neovim packages are installed
+  become: true
+  ansible.builtin.dnf:
+    name: "{{ neovim_packages }}"
+    state: present

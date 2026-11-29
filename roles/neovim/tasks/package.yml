@@ -1,6 +1,0 @@
----
-- name: Ensure Neovim packages are installed
-  become: true
-  ansible.builtin.dnf:
-    name: "{{ neovim_packages }}"
-    state: present
