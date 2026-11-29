@@ -46,6 +46,7 @@
   delegate_to: localhost  # role_path is a controller path
   register: hyprland_local_specs_hash
   changed_when: false
+  check_mode: false  # read-only; without it a dry run starts a new generation
 
 - name: Read current build generation
   ansible.builtin.slurp:
@@ -103,6 +104,7 @@
   loop: "{{ hyprland_local_specs }}"
   register: hyprland_local_nvrs
   changed_when: false
+  check_mode: false  # read-only; later tasks need the NVRs
 
 - name: Download upstream sources
   ansible.builtin.command:
