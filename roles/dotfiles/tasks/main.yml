@@ -1,10 +1,13 @@
 ---
+# Only the first run checks out the dotfiles. After that the repo belongs to the
+# user (pull and commit from $HOME), so a run never overwrites local edits.
 - name: "Clone dotfiles bare repository"
   ansible.builtin.git:
     repo: "{{ dotfiles_repo }}"
     bare: true
     dest: "{{ dotfiles_repo_dest }}"
     version: "{{ dotfiles_version }}"
+    update: false
   register: dotfiles_clone
 
 - name: "Ensure bare repository contents are present"  # noqa: command-instead-of-module - git module cannot check out a bare repo into a separate work tree

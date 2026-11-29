@@ -91,7 +91,7 @@ roles/
 | neovim | Neovim (package or source install) |
 | nerdfonts | Nerd Font families |
 | lazygit | Build lazygit from source |
-| dotfiles | Deploy dotfiles via bare git repository |
+| dotfiles | Deploy dotfiles via bare git repository (first run only; pull updates yourself) |
 | theming | Nordic GTK/Qt themes, Nordzy icons and cursors, wallpapers |
 | polkit | polkit authentication agent |
 | xdg | XDG desktop portals and user directories |
