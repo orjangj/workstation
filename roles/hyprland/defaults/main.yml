@@ -8,7 +8,8 @@ hyprland_copr_repo: "sdegler/hyprland"
 hyprland_copr_obsolete:
   - solopasha/hyprland
 
-hyprland_local_dir: /var/cache/hyprland-rpm
+# /var/lib, not /var/cache: the dnf repo has skip_if_unavailable=False and holds the rollback generations
+hyprland_local_dir: /var/lib/hyprland-rpm
 hyprland_local_chroot: "fedora-{{ ansible_facts['distribution_major_version'] }}-{{ ansible_facts['architecture'] }}"
 hyprland_local_ccache_size: "5G"
 

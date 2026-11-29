@@ -34,7 +34,7 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
   # comes along, so the VM resolves the same NVRs and skips every build that
   # has a success marker. Synced on up/reload; run `vagrant rsync` before
   # `vagrant provision` to pick up newer host builds.
-  hyprland_rpm_dir = "/var/cache/hyprland-rpm"
+  hyprland_rpm_dir = "/var/lib/hyprland-rpm"
   if File.directory?(hyprland_rpm_dir)
     config.vm.synced_folder hyprland_rpm_dir, hyprland_rpm_dir, type: "rsync",
       owner: "vagrant", group: "vagrant",

@@ -16,7 +16,7 @@ mock uses ccache (`/var/cache/mock/<chroot>/ccache`, size `hyprland_local_ccache
 
 ## VM builds
 
-The `Vagrantfile` rsyncs the host's `/var/cache/hyprland-rpm` (results, SRPMs, sources and `generation.json`) into the VM on `vagrant up`/`reload`. With the same spec hash the VM picks the host's generation, finds every `success` marker and skips mock. Run `vagrant rsync` before `vagrant provision` to pick up newer host builds. If the specs differ from the host's last build, the VM starts its own generation and builds the chain itself.
+The `Vagrantfile` rsyncs the host's `/var/lib/hyprland-rpm` (results, SRPMs, sources and `generation.json`) into the VM on `vagrant up`/`reload`. With the same spec hash the VM picks the host's generation, finds every `success` marker and skips mock. Run `vagrant rsync` before `vagrant provision` to pick up newer host builds. If the specs differ from the host's last build, the VM starts its own generation and builds the chain itself.
 
 ## Updating
 
@@ -26,7 +26,9 @@ The `Vagrantfile` rsyncs the host's `/var/cache/hyprland-rpm` (results, SRPMs, s
 4. Apply: `ansible-playbook converge.yml --tags hyprland`. The chain is rebuilt with mock and every package in `hyprland_local_install` is upgraded to the new generation.
 5. Update the pinned commit above if changes were taken from sdegler's repo (`git log <pinned>..origin/master -- <dir>`).
 
-Rollback: old generations stay in the local repo, so `sudo dnf downgrade <pkg>` works. Delete old result directories under `/var/cache/hyprland-rpm/repo/results/` to free space.
+Rollback: old generations stay in the local repo, so `sudo dnf downgrade <pkg>` works. Delete old result directories under `/var/lib/hyprland-rpm/repo/results/` to free space.
+
+Until 2026-11 the build directory was `/var/cache/hyprland-rpm`. Move it once before the next run, or the chain is rebuilt from scratch: `sudo mv /var/cache/hyprland-rpm /var/lib/`.
 
 ## Fedora release upgrade
 
