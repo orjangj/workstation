@@ -3,6 +3,7 @@ theming_qt_packages:
   - kvantum
   - qt5ct
   - qt6ct
+  - google-rubik-fonts  # hyprlock and the nordlock SDDM theme use Rubik
 
 theming_icons_dir: "{{ ansible_facts['user_dir'] }}/.icons"
 theming_icon_archives:

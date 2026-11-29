@@ -1,6 +1,3 @@
 ---
-sddm_theme: "sddm-astronaut-theme"
-sddm_astronaut_version: "master"
-# Available flavors: https://github.com/Keyitdev/sddm-astronaut-theme
-# Video backgrounds require additional codecs (e.g. gstreamer plugins)
-sddm_astronaut_flavor: "astronaut"
+# Theme directory under /usr/share/sddm/themes; nordlock ships in files/
+sddm_theme: "nordlock"

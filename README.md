@@ -94,7 +94,7 @@ roles/
 | theming | Nordic GTK/Qt themes, Nordzy icons and cursors, wallpapers |
 | polkit | polkit authentication agent |
 | xdg | XDG desktop portals and user directories |
-| sddm | SDDM display manager with Hyprland session and sddm-astronaut-theme |
+| sddm | SDDM display manager with Hyprland session and the nordlock theme (styled like hyprlock) |
 
 ## Configuration
 
@@ -116,7 +116,6 @@ Settings worth knowing:
 |----------|---------|--------|
 | `hyprland_source` | `local` | `local` builds the Hyprland stack with mock; `copr` installs from `hyprland_copr_repo` |
 | `terminal_shell` | `bash` | Login shell: `bash` or `zsh` |
-| `sddm_astronaut_flavor` | `astronaut` | Theme flavor, see [sddm-astronaut-theme](https://github.com/Keyitdev/sddm-astronaut-theme) |
 | `nerdfonts_version`, `theming_nordzy_*_version` | `latest` | `latest` installs once and never updates; pin a tag to get upgrades |
 
 ## Development

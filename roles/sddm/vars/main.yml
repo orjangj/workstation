@@ -2,9 +2,4 @@
 sddm_packages:
   - sddm
   - sddm-wayland-generic
-  - qt6-qt5compat
-  - qt6-qtdeclarative
-  - qt6-qtsvg
-  - qt6-qtmultimedia
-
-sddm_astronaut_dir: /usr/share/sddm/themes/sddm-astronaut-theme
+  - qt6-qtdeclarative  # QML runtime for the theme
