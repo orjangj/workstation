@@ -1,6 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
+# shellcheck source=/dev/null
 distro=$(. /etc/os-release && echo "$ID")
 
 if [[ $distro != fedora ]]; then

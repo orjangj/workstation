@@ -24,6 +24,16 @@ ansible-playbook converge.yml --tags neovim
 ansible-playbook converge.yml --tags network,audio,terminal
 ```
 
+**Lint (pre-commit hooks: ansible-lint, syntax check, shellcheck):**
+```bash
+pre-commit run --all-files
+```
+
+**Check package lists against a Fedora release (before upgrading):**
+```bash
+scripts/check-packages.py 45
+```
+
 **Test in a VM (Vagrant + libvirt):**
 ```bash
 vagrant up                            # Fedora VM

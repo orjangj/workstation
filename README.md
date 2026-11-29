@@ -43,6 +43,7 @@ bootstrap.sh              First-time setup script
 ansible.cfg               Ansible configuration
 inventory                 Localhost inventory
 Vagrantfile               VM testing configuration
+scripts/check-packages.py Package list check for a Fedora release
 vars/
   packages.yml            Base packages
   configs.yml             Pinned versions and configuration
@@ -92,6 +93,22 @@ Role defaults can be overridden in `vars/configs.yml`. For example:
 lazygit_version: "v0.59.0"
 nerdfonts_version: "v3.4.0"
 theming_nordzy_cursors_version: "v2.4.0"
+```
+
+## Development
+
+Lint, syntax check and shellcheck run as pre-commit hooks:
+
+```bash
+sudo dnf install pre-commit python3-ansible-lint ShellCheck
+pre-commit install
+pre-commit run --all-files   # run once by hand
+```
+
+Before a Fedora release upgrade, check that every package in the playbook exists in the new release:
+
+```bash
+scripts/check-packages.py 45
 ```
 
 ## Testing

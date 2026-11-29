@@ -1,0 +1,24 @@
+---
+# Hooks use the tools installed on the host:
+#   sudo dnf install pre-commit python3-ansible-lint ShellCheck
+#   pre-commit install
+repos:
+  - repo: local
+    hooks:
+      - id: ansible-lint
+        name: ansible-lint
+        entry: ansible-lint
+        language: system
+        pass_filenames: false
+        files: \.(ya?ml|j2)$|^ansible\.cfg$|^\.ansible-lint$
+      - id: ansible-syntax-check
+        name: ansible-playbook --syntax-check
+        entry: ansible-playbook converge.yml --syntax-check
+        language: system
+        pass_filenames: false
+        files: \.(ya?ml|j2)$|^ansible\.cfg$
+      - id: shellcheck
+        name: shellcheck
+        entry: shellcheck
+        language: system
+        types: [shell]

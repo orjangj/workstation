@@ -30,9 +30,10 @@ Rollback: old generations stay in the local repo, so `sudo dnf downgrade <pkg>` 
 
 ## Fedora release upgrade
 
-Build for the new release before running `dnf system-upgrade`:
+Check the package lists, then build for the new release before running `dnf system-upgrade`:
 
 ```bash
+scripts/check-packages.py 45
 ansible-playbook converge.yml --tags hyprland -e hyprland_local_chroot=fedora-45-x86_64
 ```
 
