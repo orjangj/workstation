@@ -58,13 +58,11 @@
     - { role: devtools, tags: devtools }
     - { role: neovim, tags: neovim }
     - { role: nerdfonts, tags: nerdfonts }
-    - { role: lazygit, tags: lazygit }
     - { role: dotfiles, tags: dotfiles }
     - { role: theming, tags: theming }
     - { role: polkit, tags: polkit }
     - { role: xdg, tags: xdg }
     - { role: sddm, tags: sddm }
-    - { role: renode, tags: renode }
 
   tasks:
     - name: Clone personal git projects

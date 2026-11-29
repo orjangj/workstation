@@ -90,13 +90,11 @@ roles/
 | devtools | C/C++ and embedded development tools |
 | neovim | Neovim (package or source install) |
 | nerdfonts | Nerd Font families |
-| lazygit | Build lazygit from source |
 | dotfiles | Deploy dotfiles via bare git repository (first run only; pull updates yourself) |
 | theming | Nordic GTK/Qt themes, Nordzy icons and cursors, wallpapers |
 | polkit | polkit authentication agent |
 | xdg | XDG desktop portals and user directories |
 | sddm | SDDM display manager with Hyprland session and sddm-astronaut-theme |
-| renode | Renode hardware simulation framework |
 
 ## Configuration
 
@@ -108,7 +106,6 @@ Global configuration lives in two files under `vars/`:
 Role defaults can be overridden in `vars/configs.yml`. For example:
 
 ```yaml
-lazygit_version: "v0.59.0"
 nerdfonts_version: "v3.4.0"
 theming_nordzy_cursors_version: "v2.4.0"
 ```

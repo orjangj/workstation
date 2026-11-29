@@ -1,5 +1,0 @@
----
-# Release assets carry the version in their name, so there is no "latest" URL
-renode_version: "1.16.1"
-renode_install_dir: "{{ ansible_facts['user_dir'] }}/.build/renode"
-renode_download_url: "https://github.com/renode/renode/releases/download"

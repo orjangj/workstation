@@ -1,5 +1,0 @@
----
-lazygit_packages:
-  - golang
-
-lazygit_installed_marker: "{{ lazygit_clone_dir }}/.lazygit-installed"
