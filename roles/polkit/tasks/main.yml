@@ -1,6 +1,0 @@
----
-- name: Ensure polkit authentication agent is installed
-  become: true
-  ansible.builtin.dnf:
-    name: "{{ polkit_packages }}"
-    state: present

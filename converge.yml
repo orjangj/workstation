@@ -59,7 +59,6 @@
     - { role: nerdfonts, tags: nerdfonts }
     - { role: dotfiles, tags: dotfiles }
     - { role: theming, tags: theming }
-    - { role: polkit, tags: polkit }
     - { role: xdg, tags: xdg }
     - { role: sddm, tags: sddm }
 

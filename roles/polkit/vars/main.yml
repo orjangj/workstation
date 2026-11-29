@@ -1,4 +1,0 @@
----
-polkit_packages:
-  - polkit
-  - polkit-kde
