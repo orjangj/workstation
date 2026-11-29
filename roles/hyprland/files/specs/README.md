@@ -27,7 +27,7 @@ Rollback: old generations stay in the local repo, so `sudo dnf downgrade <pkg>` 
 Build for the new release before running `dnf system-upgrade`:
 
 ```bash
-ansible-playbook converge.yml --tags hyprland -e hyprland_local_chroot=fedora-44-x86_64
+ansible-playbook converge.yml --tags hyprland -e hyprland_local_chroot=fedora-45-x86_64
 ```
 
 The repo uses `$releasever` and `skip_if_unavailable=False`, so a missing build fails the upgrade instead of being skipped.

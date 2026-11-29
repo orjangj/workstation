@@ -4,11 +4,11 @@ Ansible-based provisioning for a Hyprland development workstation. Takes a minim
 
 ## Supported Distributions
 
-Fedora 43+ only. The playbook stops on any other distribution.
+Fedora 44+ only. The playbook stops on any other distribution or older release.
 
 ## Prerequisites
 
-A minimal Fedora install with a user account and network access. DNF parallel downloads and fastest mirror are configured automatically by the playbook.
+A minimal Fedora 44+ install with a user account and network access. `bootstrap.sh` installs Ansible from the Fedora repos; the playbook is tested with that version (ansible-core 2.20). DNF parallel downloads and fastest mirror are configured automatically by the playbook.
 
 ## Quick Start
 
