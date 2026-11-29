@@ -28,7 +28,12 @@ The `Vagrantfile` rsyncs the host's `/var/lib/hyprland-rpm` (results, SRPMs, sou
 
 Rollback: old generations stay in the local repo, so `sudo dnf downgrade <pkg>` works. Delete old result directories under `/var/lib/hyprland-rpm/repo/results/` to free space.
 
-Until 2026-11 the build directory was `/var/cache/hyprland-rpm`. Move it once before the next run, or the chain is rebuilt from scratch: `sudo mv /var/cache/hyprland-rpm /var/lib/`.
+Until 2026-11 the build directory was `/var/cache/hyprland-rpm`. Move it once before the next run, or the chain is rebuilt from scratch. The repo file must follow right away: dnf fails on the missing path (`skip_if_unavailable=False`), and the role's first dnf task runs before the task that rewrites it.
+
+```bash
+sudo mv /var/cache/hyprland-rpm /var/lib/
+sudo sed -i 's|/var/cache/hyprland-rpm|/var/lib/hyprland-rpm|' /etc/yum.repos.d/hyprland-local.repo
+```
 
 ## Fedora release upgrade
 
