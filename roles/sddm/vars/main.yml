@@ -3,3 +3,8 @@ sddm_packages:
   - sddm
   - sddm-wayland-generic
   - qt6-qtdeclarative  # QML runtime for the theme
+  # Fedora's /etc/pam.d/sddm already calls pam_gnome_keyring; with these installed
+  # the login password unlocks the keyring. The Hyprland session must still run
+  # `gnome-keyring-daemon --start` (dotfiles autostart) to attach to that daemon.
+  - gnome-keyring
+  - gnome-keyring-pam

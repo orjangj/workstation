@@ -93,7 +93,7 @@ roles/
 | dotfiles | Deploy dotfiles via bare git repository (first run only; pull updates yourself) |
 | theming | Nordic GTK theme, Nordzy icons and cursors, Rubik font, wallpapers |
 | xdg | XDG desktop portals and user directories |
-| sddm | SDDM display manager with Hyprland session and the nordlock theme (styled like hyprlock) |
+| sddm | SDDM display manager with Hyprland session, the nordlock theme (styled like hyprlock), and keyring unlock at login |
 
 ## Configuration
 
