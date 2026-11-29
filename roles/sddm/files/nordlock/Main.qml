@@ -13,20 +13,127 @@ Rectangle {
     property string user: userModel.lastUser
     property int sessionIndex: sessionModel.lastIndex
     property var sessionNames: []
+    property var userNames: []
     property bool busy: false
     property bool failed: false
+    // SDDM lists no users (e.g. only network accounts): ask for the name instead
+    readonly property bool manualUser: userNames.length === 0
+    property var powerLabels: {
+        var labels = [];
+        if (sddm.canSuspend) labels.push("Suspend");
+        if (sddm.canReboot) labels.push("Reboot");
+        if (sddm.canPowerOff) labels.push("Power off");
+        return labels;
+    }
 
     function login() {
-        if (busy || password.text === "")
+        var name = manualUser ? username.text : user;
+        if (busy || name === "" || password.text === "")
             return;
         busy = true;
         failed = false;
-        sddm.login(user, password.text, sessionIndex);
+        sddm.login(name, password.text, sessionIndex);
     }
 
-    function nextSession() {
-        if (sessionNames.length > 0)
-            sessionIndex = (sessionIndex + 1) % sessionNames.length;
+    function selectUser(index) {
+        user = userNames[index];
+        failed = false;
+        password.text = "";
+        password.forceActiveFocus();
+    }
+
+    function cycleUser(step) {
+        if (userNames.length < 2)
+            return;
+        var i = userNames.indexOf(user);
+        selectUser((i + step + userNames.length) % userNames.length);
+    }
+
+    function closePickers() {
+        sessionPicker.visible = false;
+        userPicker.visible = false;
+        powerPicker.visible = false;
+        password.forceActiveFocus();
+    }
+
+    function runPowerAction(label) {
+        if (label === "Suspend") sddm.suspend();
+        else if (label === "Reboot") sddm.reboot();
+        else if (label === "Power off") sddm.powerOff();
+    }
+
+    // Round button in the password field's colors; the icon goes inside as a child
+    component IconButton: Rectangle {
+        id: iconButton
+        property bool active: false
+        default property alias icon: iconHolder.data
+        signal clicked()
+        width: 40
+        height: 40
+        radius: width / 2
+        color: iconArea.containsMouse || active ? Qt.lighter(config.entryBackground, 1.25) : config.entryBackground
+        border.width: 2
+        border.color: config.entryBorder
+        Item {
+            id: iconHolder
+            anchors.centerIn: parent
+            width: 20
+            height: 20
+        }
+        MouseArea {
+            id: iconArea
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: iconButton.clicked()
+        }
+    }
+
+    // Drop-up list of names; the current entry is drawn in the accent color
+    component PickerList: Rectangle {
+        id: picker
+        property var items: []
+        property int current: -1
+        signal picked(int index)
+        visible: false
+        width: 240
+        height: pickerColumn.implicitHeight + 16
+        radius: 16
+        color: config.entryBackground
+        border.width: 2
+        border.color: config.entryBorder
+        Column {
+            id: pickerColumn
+            anchors.centerIn: parent
+            spacing: 2
+            Repeater {
+                model: picker.items
+                Rectangle {
+                    width: picker.width - 16
+                    height: 32
+                    radius: height / 2
+                    color: itemArea.containsMouse ? Qt.lighter(config.entryBackground, 1.3) : "transparent"
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        x: 14
+                        text: modelData
+                        color: index === picker.current ? config.check : config.text
+                        font.family: config.font
+                        font.pointSize: 11
+                    }
+                    MouseArea {
+                        id: itemArea
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: {
+                            picker.visible = false;
+                            picker.picked(index);
+                        }
+                    }
+                }
+            }
+        }
     }
 
     // The models have no index accessors in QML; read the names through delegates
@@ -41,16 +148,25 @@ Rectangle {
         }
     }
 
-    // Fall back to the first user when SDDM remembers none
     Repeater {
         model: userModel
         Item {
             Component.onCompleted: {
+                var names = root.userNames.slice();
+                names[index] = model.name;
+                root.userNames = names;
+                // Fall back to the first user when SDDM remembers none
                 if (root.user === "" && index === 0)
                     root.user = model.name;
             }
         }
     }
+
+    // The user Repeater has run by now; start in the name field when there is no list
+    Component.onCompleted: Qt.callLater(function () {
+        if (root.manualUser)
+            username.forceActiveFocus();
+    })
 
     Connections {
         target: sddm
@@ -97,6 +213,52 @@ Rectangle {
     }
 
     Rectangle {
+        id: userField
+        visible: root.manualUser
+        width: 250
+        height: 50
+        radius: height / 2
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: field.top
+        anchors.bottomMargin: 12
+        color: config.entryBackground
+        border.width: 2
+        border.color: root.failed ? config.fail : config.entryBorder
+        opacity: username.text === "" && !username.activeFocus ? 0.6 : 1.0
+
+        Behavior on opacity { NumberAnimation { duration: 150 } }
+
+        TextInput {
+            id: username
+            anchors.fill: parent
+            anchors.leftMargin: 20
+            anchors.rightMargin: 20
+            verticalAlignment: TextInput.AlignVCenter
+            horizontalAlignment: TextInput.AlignHCenter
+            text: userModel.lastUser
+            color: config.text
+            font.family: config.font
+            font.pointSize: 14
+            clip: true
+            enabled: !root.busy
+            KeyNavigation.tab: password
+
+            onTextEdited: root.failed = false
+            Keys.onReturnPressed: password.forceActiveFocus()
+            Keys.onEnterPressed: password.forceActiveFocus()
+
+            Text {
+                anchors.centerIn: parent
+                visible: username.text === ""
+                text: "Username"
+                color: config.text
+                opacity: 0.5
+                font: username.font
+            }
+        }
+    }
+
+    Rectangle {
         id: field
         width: 250
         height: 50
@@ -129,84 +291,175 @@ Rectangle {
             clip: true
             focus: true
             enabled: !root.busy
+            KeyNavigation.backtab: username
 
             onTextEdited: root.failed = false
             Keys.onReturnPressed: root.login()
             Keys.onEnterPressed: root.login()
-            Keys.onEscapePressed: text = ""
+            Keys.onEscapePressed: {
+                if (sessionPicker.visible || userPicker.visible || powerPicker.visible)
+                    root.closePickers();
+                else
+                    text = "";
+            }
+            Keys.onUpPressed: root.cycleUser(-1)
+            Keys.onDownPressed: root.cycleUser(1)
             Keys.onPressed: function (event) {
                 if (event.key === Qt.Key_F2) {
-                    root.nextSession();
+                    sessionPicker.visible = !sessionPicker.visible;
                     event.accepted = true;
                 }
             }
         }
     }
 
+    // User name, bottom center; opens the user list when there is more than one user
     Text {
+        id: userLabel
+        visible: !root.manualUser
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         anchors.bottomMargin: 50
         text: root.user
         color: config.text
+        opacity: userArea.containsMouse && root.userNames.length > 1 ? 0.75 : 1.0
         font.family: config.font
         font.weight: Font.Light
         font.pointSize: 20
+        MouseArea {
+            id: userArea
+            anchors.fill: parent
+            enabled: root.userNames.length > 1
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: {
+                sessionPicker.visible = false;
+                powerPicker.visible = false;
+                userPicker.visible = !userPicker.visible;
+            }
+        }
     }
 
-    // Power actions, bottom left
-    Row {
+    // Power menu, bottom left
+    IconButton {
+        id: powerButton
         anchors.left: parent.left
         anchors.bottom: parent.bottom
         anchors.margins: 30
-        spacing: 24
-
-        Text {
-            visible: sddm.canReboot
-            text: "Reboot"
-            color: config.text
-            opacity: rebootArea.containsMouse ? 1.0 : 0.6
-            font.family: config.font
-            font.pointSize: 12
-            MouseArea {
-                id: rebootArea
-                anchors.fill: parent
-                hoverEnabled: true
-                onClicked: sddm.reboot()
-            }
+        visible: root.powerLabels.length > 0
+        active: powerPicker.visible
+        onClicked: {
+            sessionPicker.visible = false;
+            userPicker.visible = false;
+            powerPicker.visible = !powerPicker.visible;
         }
 
-        Text {
-            visible: sddm.canPowerOff
-            text: "Power off"
-            color: config.text
-            opacity: powerArea.containsMouse ? 1.0 : 0.6
-            font.family: config.font
-            font.pointSize: 12
-            MouseArea {
-                id: powerArea
-                anchors.fill: parent
-                hoverEnabled: true
-                onClicked: sddm.powerOff()
+        Canvas {
+            anchors.fill: parent
+            property color stroke: config.text
+            onStrokeChanged: requestPaint()
+            onPaint: {
+                var ctx = getContext("2d");
+                ctx.reset();
+                var cx = width / 2, cy = height / 2 + 1, r = width * 0.38;
+                ctx.lineWidth = 2;
+                ctx.lineCap = "round";
+                ctx.strokeStyle = stroke;
+                // Ring open at the top, then the bar through the gap
+                ctx.beginPath();
+                ctx.arc(cx, cy, r, -Math.PI / 3, 4 * Math.PI / 3, false);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(cx, 2);
+                ctx.lineTo(cx, cy - 1);
+                ctx.stroke();
             }
         }
     }
 
-    // Session, bottom right: click or F2 to switch
-    Text {
+    // Session menu, bottom right
+    IconButton {
+        id: cogButton
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: 30
-        text: (root.sessionNames[root.sessionIndex] || "") + "  ·  F2"
-        color: config.text
-        opacity: sessionArea.containsMouse ? 1.0 : 0.6
-        font.family: config.font
-        font.pointSize: 12
-        MouseArea {
-            id: sessionArea
+        active: sessionPicker.visible
+        onClicked: {
+            userPicker.visible = false;
+            powerPicker.visible = false;
+            sessionPicker.visible = !sessionPicker.visible;
+        }
+
+        Canvas {
+            id: cog
             anchors.fill: parent
-            hoverEnabled: true
-            onClicked: root.nextSession()
+            property color fill: config.text
+            onFillChanged: requestPaint()
+            onPaint: {
+                var ctx = getContext("2d");
+                ctx.reset();
+                var cx = width / 2, cy = height / 2, teeth = 8;
+                var rOuter = width / 2, rInner = width * 0.36, rHole = width * 0.15;
+                ctx.beginPath();
+                for (var i = 0; i < teeth * 2; i++) {
+                    var r = i % 2 === 0 ? rOuter : rInner;
+                    var a0 = i / (teeth * 2) * 2 * Math.PI;
+                    var a1 = (i + 1) / (teeth * 2) * 2 * Math.PI;
+                    ctx.lineTo(cx + r * Math.cos(a0), cy + r * Math.sin(a0));
+                    ctx.lineTo(cx + r * Math.cos(a1), cy + r * Math.sin(a1));
+                }
+                ctx.closePath();
+                ctx.moveTo(cx + rHole, cy);
+                ctx.arc(cx, cy, rHole, 0, 2 * Math.PI, false);
+                ctx.closePath();
+                ctx.fillRule = Qt.OddEvenFill;
+                ctx.fillStyle = fill;
+                ctx.fill();
+            }
+        }
+    }
+
+    // Clicking anywhere outside an open list closes it
+    MouseArea {
+        anchors.fill: parent
+        enabled: sessionPicker.visible || userPicker.visible || powerPicker.visible
+        onClicked: root.closePickers()
+    }
+
+    PickerList {
+        id: sessionPicker
+        anchors.right: cogButton.right
+        anchors.bottom: cogButton.top
+        anchors.bottomMargin: 10
+        items: root.sessionNames
+        current: root.sessionIndex
+        onPicked: function (index) {
+            root.sessionIndex = index;
+            password.forceActiveFocus();
+        }
+    }
+
+    PickerList {
+        id: userPicker
+        anchors.horizontalCenter: userLabel.horizontalCenter
+        anchors.bottom: userLabel.top
+        anchors.bottomMargin: 10
+        items: root.userNames
+        current: root.userNames.indexOf(root.user)
+        onPicked: function (index) {
+            root.selectUser(index);
+        }
+    }
+
+    PickerList {
+        id: powerPicker
+        anchors.left: powerButton.left
+        anchors.bottom: powerButton.top
+        anchors.bottomMargin: 10
+        width: 180
+        items: root.powerLabels
+        onPicked: function (index) {
+            root.runPowerAction(root.powerLabels[index]);
         }
     }
 }
