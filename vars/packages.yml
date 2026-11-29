@@ -6,6 +6,7 @@ base_packages:
   - coreutils
   - curl
   - direnv
+  - evince
   - fastfetch
   - fd-find
   - firefox
@@ -33,4 +34,3 @@ base_packages:
   - tree
   - unzip
   - wget
-  - zathura
