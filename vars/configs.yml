@@ -4,9 +4,7 @@ theming_wallpaper_sources:
   - https://github.com/orjangj/wallpapers
 nerdfonts_version: "v3.4.0"
 nerdfonts_families:
-  - Hack
-  - Noto
-  - Ubuntu
-  - UbuntuMono
+  - Hack    # foot, waybar
+  - Ubuntu  # waybar
 theming_nordzy_cursors_version: "v2.4.0"
 theming_nordzy_icon_version: "1.8.7"

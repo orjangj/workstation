@@ -1,11 +1,6 @@
 ---
 # "latest" installs the newest release once and never updates; pin a tag to get upgrades
 nerdfonts_version: "latest"
+# Noto alone is a 573 MB download (428 font files); list only families in use
 nerdfonts_families:
-  - CascadiaCode
-  - FiraCode
   - Hack
-  - JetBrainsMono
-  - Noto
-  - Ubuntu
-  - UbuntuMono
