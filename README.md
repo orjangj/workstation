@@ -12,19 +12,29 @@ A minimal Fedora 44+ install with a user account and network access. `bootstrap.
 
 ## Quick Start
 
-1. **Bootstrap** (installs Ansible and minimal dependencies):
+1. **Get the repository**:
+
+   ```bash
+   sudo dnf install git
+   git clone https://github.com/orjangj/workstation.git
+   cd workstation
+   ```
+
+2. **Bootstrap** (installs Ansible and minimal dependencies):
 
    ```bash
    bash bootstrap.sh
    ```
 
-2. **Run full provisioning**:
+3. **Run full provisioning**:
 
    ```bash
    ansible-playbook converge.yml
    ```
 
-3. **Reboot** to start SDDM and log into Hyprland.
+   The first run builds the Hyprland stack with mock, which takes a long time. The final `projects` step clones personal repos over SSH and needs a GitHub SSH key; skip it with `--skip-tags projects`.
+
+4. **Reboot** to start SDDM and log into Hyprland.
 
 ## Usage
 
@@ -34,6 +44,14 @@ Run specific roles using tags:
 ansible-playbook converge.yml --tags neovim
 ansible-playbook converge.yml --tags network,audio,theming
 ```
+
+Each role has a tag with its name. Other tags:
+
+| Tag | Runs |
+|-----|------|
+| `package` | Base packages from `vars/packages.yml` |
+| `projects` | Clone personal git projects (needs a GitHub SSH key) |
+| `libvirt` | Same as `virtualization` |
 
 ## Project Structure
 
@@ -66,7 +84,7 @@ roles/
 | firewall | firewalld |
 | storage | SSD TRIM timer and zram compressed swap |
 | power | Power profile management (tuned) |
-| hyprland | Hyprland compositor with ecosystem tools (hypridle, hyprlock, hyprpaper, waybar, wofi, etc.) |
+| hyprland | Hyprland compositor with ecosystem tools (hypridle, hyprlock, hyprpaper, waybar, wofi, etc.). Built locally with mock from `roles/hyprland/files/specs/`, see its README |
 | terminal | Terminal emulators (kitty, foot) and shell configuration (bash/zsh) |
 | virtualization | QEMU/KVM with virt-manager, Vagrant, Podman, quickemu |
 | devtools | C/C++ and embedded development tools |
@@ -74,10 +92,10 @@ roles/
 | nerdfonts | Nerd Font families |
 | lazygit | Build lazygit from source |
 | dotfiles | Deploy dotfiles via bare git repository |
-| theming | Nordic GTK/Qt themes, Nordzy icons and cursors, Breeze SDDM theme, wallpapers |
+| theming | Nordic GTK/Qt themes, Nordzy icons and cursors, wallpapers |
 | polkit | polkit authentication agent |
 | xdg | XDG desktop portals and user directories |
-| sddm | SDDM display manager with Hyprland session |
+| sddm | SDDM display manager with Hyprland session and sddm-astronaut-theme |
 | renode | Renode hardware simulation framework |
 
 ## Configuration
@@ -94,6 +112,16 @@ lazygit_version: "v0.59.0"
 nerdfonts_version: "v3.4.0"
 theming_nordzy_cursors_version: "v2.4.0"
 ```
+
+Settings worth knowing:
+
+| Variable | Default | Effect |
+|----------|---------|--------|
+| `hyprland_source` | `local` | `local` builds the Hyprland stack with mock; `copr` installs from `hyprland_copr_repo` |
+| `neovim_install_method` | `package` | `source` builds `neovim_version` into `~/.local` |
+| `terminal_shell` | `bash` | Login shell: `bash` or `zsh` |
+| `sddm_astronaut_flavor` | `astronaut` | Theme flavor, see [sddm-astronaut-theme](https://github.com/Keyitdev/sddm-astronaut-theme) |
+| `nerdfonts_version`, `theming_nordzy_*_version` | `latest` | `latest` installs once and never updates; pin a tag to get upgrades |
 
 ## Development
 
