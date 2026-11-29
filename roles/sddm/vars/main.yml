@@ -6,3 +6,5 @@ sddm_packages:
   - qt6-qtdeclarative
   - qt6-qtsvg
   - qt6-qtmultimedia
+
+sddm_astronaut_dir: /usr/share/sddm/themes/sddm-astronaut-theme
