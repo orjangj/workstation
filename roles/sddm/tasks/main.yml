@@ -43,12 +43,16 @@
   ansible.builtin.copy:
     dest: /etc/sddm.conf
     mode: "0644"
+    # GreeterEnvironment: Qt's software renderer. With the GPU renderer the greeter
+    # draws no text after a session logs out (seen on virgl in the Vagrant VM); a
+    # static login screen gains nothing from the GPU.
     content: |
       [Theme]
       Current={{ sddm_theme }}
 
       [General]
       InputMethod=
+      GreeterEnvironment=QT_QUICK_BACKEND=software
 
 - name: Ensure graphical target is the default boot target
   become: true
