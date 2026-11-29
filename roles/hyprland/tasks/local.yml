@@ -179,7 +179,6 @@
   ansible.builtin.dnf:
     name: "{{ hyprland_local_install }}"
     state: latest
-    update_cache: true
     # Removes leftovers from the old COPR (e.g. hyprland-qtutils, hyprpicker)
     # that link against an older libhyprutils soname
     allowerasing: true
