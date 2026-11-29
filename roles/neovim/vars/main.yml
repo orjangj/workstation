@@ -20,3 +20,5 @@ neovim_build_dependencies:
   - pkgconfig
   - python3-neovim
   - unzip
+
+neovim_installed_marker: "{{ neovim_clone_dir }}/.neovim-installed"

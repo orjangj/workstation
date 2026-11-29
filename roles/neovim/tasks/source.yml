@@ -13,17 +13,24 @@
     version: "{{ neovim_version }}"
   register: neovim_clone
 
-- name: Compile
+- name: Read installed Neovim commit
+  ansible.builtin.slurp:
+    src: "{{ neovim_installed_marker }}"
+  register: neovim_installed
+  failed_when: false
+
+# Compares against the last successful install, so a failed build is retried
+- name: Build and install Neovim
   community.general.make:
     chdir: "{{ neovim_clone_dir }}/neovim"
+    target: install
     params:
       CMAKE_BUILD_TYPE: RelWithDebInfo
       CMAKE_INSTALL_PREFIX: "{{ ansible_facts['user_dir'] }}/.local"
-  register: neovim_compile
-  when: neovim_clone.changed
+  when: (neovim_installed.content | default('') | b64decode) != neovim_clone.after
 
-- name: Install
-  community.general.make:
-    chdir: "{{ neovim_clone_dir }}/neovim"
-    target: "install"
-  when: neovim_compile.changed
+- name: Record installed Neovim commit
+  ansible.builtin.copy:
+    content: "{{ neovim_clone.after }}"
+    dest: "{{ neovim_installed_marker }}"
+    mode: "0644"

@@ -4,7 +4,6 @@
   ansible.builtin.dnf:
     name: "{{ lazygit_packages }}"
     state: present
-  register: lazygit_dependencies
 
 - name: Checkout repository
   ansible.builtin.git:
@@ -14,17 +13,22 @@
     version: "{{ lazygit_version }}"
   register: lazygit_clone
 
-- name: Compile
-  ansible.builtin.command:
-    chdir: "{{ lazygit_clone_dir }}/lazygit"
-    cmd: "go build"
-  register: lazygit_compile
-  changed_when: true
-  when: lazygit_clone.changed or lazygit_dependencies.changed
+- name: Read installed lazygit commit
+  ansible.builtin.slurp:
+    src: "{{ lazygit_installed_marker }}"
+  register: lazygit_installed
+  failed_when: false
 
-- name: Install
+# Compares against the last successful install, so a failed build is retried
+- name: Build and install lazygit
   ansible.builtin.command:
     chdir: "{{ lazygit_clone_dir }}/lazygit"
-    cmd: "go install"
+    cmd: go install
   changed_when: true
-  when: lazygit_compile.changed
+  when: (lazygit_installed.content | default('') | b64decode) != lazygit_clone.after
+
+- name: Record installed lazygit commit
+  ansible.builtin.copy:
+    content: "{{ lazygit_clone.after }}"
+    dest: "{{ lazygit_installed_marker }}"
+    mode: "0644"
