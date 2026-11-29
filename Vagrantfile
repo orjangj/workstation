@@ -9,6 +9,10 @@ tags = ENV['TAGS'] || "never"
 display = ENV['DISPLAY_CONSOLE'] || false
 
 host_memory = `grep MemTotal /proc/meminfo`.split[1].to_i / 1024
+# MemTotal shifts by a few MiB between host kernels. A changed v.memory makes
+# vagrant-libvirt call virDomainSetMemory on the shut-off domain, which fails.
+# Whole GiB keeps the value stable across host reboots.
+vm_memory = host_memory / 2 / 1024 * 1024
 host_cpus = `nproc`.to_i
 
 # 3D acceleration (SPICE GL) needs a render node QEMU can use. Without one set,
@@ -38,7 +42,7 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
     # See https://vagrant-libvirt.github.io/vagrant-libvirt/examples.html#qemu-session-support
     #v.qemu_use_session = true  # If set, v.uri is qemu:///session, else uri is qemu:///system
     v.machine_virtual_size = 40  # GB
-    v.memory = host_memory / 2
+    v.memory = vm_memory
     v.cpus = host_cpus / 2
     v.cpu_mode = "host-passthrough"
     v.disk_bus = "virtio"
