@@ -1,5 +1,5 @@
 ---
-- name: Ensure NetworkManager and utilites are installed
+- name: Ensure NetworkManager and utilities are installed
   become: true
   ansible.builtin.dnf:
     name: "{{ network_packages }}"

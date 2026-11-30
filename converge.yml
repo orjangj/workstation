@@ -35,7 +35,7 @@
           fastestmirror=True
       tags: [always]
 
-    - name: "Ensure package dependencies are installed"
+    - name: Ensure base packages are installed
       become: true
       ansible.builtin.dnf:
         name: "{{ base_packages }}"
