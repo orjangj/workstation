@@ -63,18 +63,28 @@
     - { role: sddm, tags: sddm }
 
   tasks:
+    # Pull over HTTPS (no key needed on a fresh machine), push over SSH
     - name: Clone personal git projects
       ansible.builtin.git:
-        repo: "{{ 'https://github.com/' if ansible_facts['user_id'] == 'vagrant' else 'git@github.com:' }}{{ item }}"
+        repo: "https://github.com/{{ item }}"
         depth: 1
         dest: "{{ ansible_facts['user_dir'] }}/projects/git/{{ item | basename | replace('.git', '') }}"
         version: "master"
         update: false
-        # Trust github.com on first contact only; a changed key still fails
-        accept_newhostkey: true
-      loop:
-        - "orjangj/neotest-ctest.git"
-        - "orjangj/polar.nvim.git"
+      loop: "{{ projects }}"
+      register: projects_clone
+      tags: [projects]
+
+    - name: Set the project push URLs
+      community.general.git_config:
+        repo: "{{ ansible_facts['user_dir'] }}/projects/git/{{ item.item | basename | replace('.git', '') }}"
+        scope: local
+        name: remote.origin.pushurl
+        value: "git@github.com:{{ item.item }}"
+      loop: "{{ projects_clone.results }}"
+      loop_control:
+        label: "{{ item.item }}"
+      when: item.changed
       tags: [projects]
 
   handlers:

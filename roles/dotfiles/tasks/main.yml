@@ -22,6 +22,15 @@
   changed_when: true
   when: dotfiles_clone.changed
 
+# Pull over HTTPS (no key needed on a fresh machine), push over SSH
+- name: Set the dotfiles push URL
+  community.general.git_config:
+    repo: "{{ dotfiles_repo_dest }}"
+    scope: local
+    name: remote.origin.pushurl
+    value: "{{ dotfiles_repo | regex_replace('^https://github.com/', 'git@github.com:') }}"
+  when: dotfiles_clone.changed and dotfiles_repo is match('https://github.com/')
+
 - name: "Ensure untracked config files do not show"  # noqa: command-instead-of-module - git module has no config support
   ansible.builtin.command:
     cmd: "/usr/bin/git --git-dir={{ dotfiles_repo_dest }} --work-tree={{ dotfiles_work_tree }} config --local status.showUntrackedFiles no"

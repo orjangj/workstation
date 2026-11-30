@@ -32,7 +32,7 @@ A minimal Fedora 44+ install with a user account and network access. `bootstrap.
    make converge
    ```
 
-   Asks for the sudo password once. The first run builds the Hyprland stack with mock, which takes a long time. The final `projects` step clones personal repos over SSH and needs a GitHub SSH key; skip it with `--skip-tags projects`.
+   Asks for the sudo password once. The first run builds the Hyprland stack with mock, which takes a long time. Repos (dotfiles, projects, wallpapers) are cloned over HTTPS and need no SSH key; pushes go over SSH (`pushurl`), so add a key before pushing, e.g. with `gh auth login`.
 
 4. **Reboot** (the run ends with a reminder) to start SDDM and log into Hyprland.
 
@@ -50,7 +50,7 @@ Each role has a tag with its name. Other tags:
 | Tag | Runs |
 |-----|------|
 | `package` | Base packages from `vars/packages.yml` |
-| `projects` | Clone personal git projects (needs a GitHub SSH key) |
+| `projects` | Clone personal git projects (`projects` in `vars/configs.yml`) |
 | `libvirt` | Same as `virtualization` |
 
 ## Project Structure

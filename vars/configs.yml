@@ -1,5 +1,9 @@
 ---
 dotfiles_repo: "https://github.com/orjangj/dotfiles.git"
+# GitHub repos cloned to ~/projects/git (projects tag)
+projects:
+  - "orjangj/neotest-ctest.git"
+  - "orjangj/polar.nvim.git"
 theming_wallpaper_sources:
   - https://github.com/orjangj/wallpapers
 nerdfonts_version: "v3.4.0"
