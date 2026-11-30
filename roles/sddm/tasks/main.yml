@@ -54,14 +54,23 @@
       InputMethod=
       GreeterEnvironment=QT_QUICK_BACKEND=software
 
+# What `systemctl set-default graphical.target` does
 - name: Ensure graphical target is the default boot target
   become: true
-  ansible.builtin.command:
-    cmd: systemctl set-default graphical.target
-  changed_when: false
+  ansible.builtin.file:
+    src: /usr/lib/systemd/system/graphical.target
+    dest: /etc/systemd/system/default.target
+    state: link
+    force: true
+
+- name: Check the active display manager
+  ansible.builtin.stat:
+    path: /etc/systemd/system/display-manager.service
+  register: sddm_display_manager
 
 - name: Ensure SDDM service is enabled on boot  # noqa: command-instead-of-module - --force replaces another display manager's display-manager.service alias
   become: true
   ansible.builtin.command:
     cmd: systemctl enable sddm --force
-  changed_when: false
+  changed_when: true
+  when: sddm_display_manager.stat.lnk_source | default('') != '/usr/lib/systemd/system/sddm.service'
