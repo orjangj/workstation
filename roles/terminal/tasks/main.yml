@@ -5,5 +5,5 @@
     name: "{{ terminal_packages }}"
     state: present
 
-- name: Configure shell
-  ansible.builtin.include_tasks: "{{ terminal_shell }}.yml"
+- name: Configure the shell
+  ansible.builtin.import_tasks: shell.yml

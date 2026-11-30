@@ -1,3 +1,2 @@
 ---
-terminal_shell: "bash"  # bash or zsh
 terminal_user: "{{ ansible_facts['user_id'] }}"

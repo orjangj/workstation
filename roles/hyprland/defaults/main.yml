@@ -1,13 +1,4 @@
 ---
-# "local" builds the stack from files/specs with mock, "copr" uses hyprland_copr_repo
-hyprland_source: local
-
-hyprland_copr_repo: "sdegler/hyprland"
-
-# Retired COPR repos, disabled on every Fedora run
-hyprland_copr_obsolete:
-  - solopasha/hyprland
-
 # /var/lib, not /var/cache: the dnf repo has skip_if_unavailable=False and holds the rollback generations
 hyprland_local_dir: /var/lib/hyprland-rpm
 hyprland_local_chroot: "fedora-{{ ansible_facts['distribution_major_version'] }}-{{ ansible_facts['architecture'] }}"

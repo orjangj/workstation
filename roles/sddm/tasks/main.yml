@@ -5,27 +5,6 @@
     name: "{{ sddm_packages }}"
     state: present
 
-- name: Ensure wayland-sessions directory exists
-  become: true
-  ansible.builtin.file:
-    path: /usr/share/wayland-sessions
-    state: directory
-    mode: "0755"
-
-# force: false keeps the session file the hyprland package ships
-- name: Ensure Hyprland session file exists
-  become: true
-  ansible.builtin.copy:
-    dest: /usr/share/wayland-sessions/hyprland.desktop
-    mode: "0644"
-    force: false
-    content: |
-      [Desktop Entry]
-      Name=Hyprland
-      Comment=An intelligent dynamic tiling Wayland compositor
-      Exec=Hyprland
-      Type=Application
-
 - name: Install nordlock theme
   become: true
   ansible.builtin.copy:

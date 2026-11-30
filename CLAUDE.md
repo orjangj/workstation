@@ -49,26 +49,24 @@ vagrant destroy                       # tear down
 ### Playbook Structure
 
 `converge.yml` is the main playbook. It:
-1. Gathers system facts
-2. Asserts the host is Fedora and optimizes DNF configuration
-3. Installs base packages from `vars/packages.yml`
-4. Executes roles in sequence (each role has a tag matching its name)
-5. Clones personal git projects as a post-provision step
+1. Gathers system facts (`min` subset)
+2. Asserts the host is Fedora 44+
+3. Executes roles in sequence (each role has a tag matching its name), from `base` (DNF settings, base packages) to `projects` (personal git clones)
+4. Defines the `Reboot required` handler
 
 ### Global Variables
 
-- `vars/packages.yml` — Base package list (`base_packages`)
-- `vars/configs.yml` — Tool versions (nerdfonts), dotfiles repo URL, wallpaper sources, theme versions
+- `group_vars/all.yml` — Personal configuration that overrides role defaults: dotfiles repo URL, projects, wallpaper sources, pinned versions
 
 ### Roles
 
-Each role lives in `roles/<name>/` with standard Ansible structure (`tasks/main.yml`, optional `defaults/` and `vars/`). Active roles in the playbook: hardware, network, bluetooth, audio, gpu, firewall, storage, power, hyprland, terminal, virtualization, devtools, neovim, nerdfonts, dotfiles, theming, xdg, sddm.
+Each role lives in `roles/<name>/` with standard Ansible structure (`tasks/main.yml`, optional `defaults/` and `vars/`). Active roles in the playbook: base, hardware, network, bluetooth, audio, gpu, firewall, storage, power, hyprland, terminal, virtualization, devtools, neovim, nerdfonts, dotfiles, theming, xdg, sddm, projects.
 
 ### Key Patterns
 
 - **Fedora only**: `converge.yml` asserts Fedora 44+ (`ansible_facts['distribution']`, `distribution_major_version`). Ansible comes from the Fedora repos via `bootstrap.sh`. Tasks use `ansible.builtin.dnf`; role package lists are flat lists in `vars/main.yml`
 - **Self-contained roles**: Each role owns all its packages and dependencies
-- **Hyprland**: Fedora does not ship Hyprland. `hyprland_source: local` (default) builds the stack with mock from vendored spec files in `roles/hyprland/files/specs/` into a local dnf repo; `hyprland_source: copr` uses `hyprland_copr_repo`
+- **Hyprland**: Fedora does not ship Hyprland. The hyprland role builds the stack with mock from vendored spec files in `roles/hyprland/files/specs/` into a local dnf repo
 - **User-aware paths**: Uses `ansible_facts['user_dir']` and `ansible_facts['user_id']` (`inject_facts_as_vars = false`, so bare `ansible_*` facts are undefined)
 - **Git clones**: clone GitHub repos over HTTPS (no key needed) and set `remote.origin.pushurl` to SSH on first clone only; later runs leave existing checkouts alone (`update: false`)
 - **Reboot notice**: tasks whose effect needs a reboot or new login notify the play-level `Reboot required` handler

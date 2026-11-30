@@ -1,9 +1,4 @@
 ---
-- name: Disable COPR Hyprland repos
-  ansible.builtin.include_tasks: copr_disable.yml
-  vars:
-    hyprland_copr_disable: "{{ [hyprland_copr_repo] + hyprland_copr_obsolete }}"
-
 - name: Ensure RPM build tools are installed
   become: true
   ansible.builtin.dnf:

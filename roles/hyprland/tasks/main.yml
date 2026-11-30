@@ -1,11 +1,7 @@
 ---
-- name: Install Hyprland from local build
-  ansible.builtin.include_tasks: local.yml
-  when: hyprland_source == "local"
-
-- name: Install Hyprland from COPR
-  ansible.builtin.include_tasks: copr.yml
-  when: hyprland_source == "copr"
+# Fedora does not ship Hyprland: build the stack from files/specs with mock
+- name: Build and install Hyprland
+  ansible.builtin.import_tasks: build.yml
 
 - name: Ensure Hyprland dependency packages are installed
   become: true
