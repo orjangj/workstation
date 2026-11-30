@@ -12,23 +12,19 @@
     state: directory
     mode: "0755"
 
-- name: Check if Hyprland session file exists
-  ansible.builtin.stat:
-    path: /usr/share/wayland-sessions/hyprland.desktop
-  register: sddm_hyprland_session
-
+# force: false keeps the session file the hyprland package ships
 - name: Ensure Hyprland session file exists
   become: true
   ansible.builtin.copy:
     dest: /usr/share/wayland-sessions/hyprland.desktop
     mode: "0644"
+    force: false
     content: |
       [Desktop Entry]
       Name=Hyprland
       Comment=An intelligent dynamic tiling Wayland compositor
       Exec=Hyprland
       Type=Application
-  when: not sddm_hyprland_session.stat.exists
 
 - name: Install nordlock theme
   become: true
@@ -38,10 +34,11 @@
     mode: "0644"
     directory_mode: "0755"
 
+# A drop-in: /etc/sddm.conf belongs to the sddm package (%config(noreplace))
 - name: Configure SDDM
   become: true
   ansible.builtin.copy:
-    dest: /etc/sddm.conf
+    dest: /etc/sddm.conf.d/10-nordlock.conf
     mode: "0644"
     # GreeterEnvironment: Qt's software renderer. With the GPU renderer the greeter
     # draws no text after a session logs out (seen on virgl in the Vagrant VM); a
