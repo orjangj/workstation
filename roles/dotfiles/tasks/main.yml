@@ -1,4 +1,10 @@
 ---
+- name: Ensure a dotfiles repository is set
+  ansible.builtin.assert:
+    that: dotfiles_repo | length > 0
+    fail_msg: "Set dotfiles_repo (vars/configs.yml or -e dotfiles_repo=<url>)"
+    quiet: true
+
 # Only the first run checks out the dotfiles. After that the repo belongs to the
 # user (pull and commit from $HOME), so a run never overwrites local edits.
 - name: "Clone dotfiles bare repository"

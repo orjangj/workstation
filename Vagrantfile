@@ -6,7 +6,7 @@ VAGRANTFILE_API_VERSION = "2"
 vm_name = "fedora"
 playbook = ENV['PLAYBOOK'] || "converge.yml"
 tags = ENV['TAGS']  # unset: run everything
-display = ENV['DISPLAY_CONSOLE'] || false
+display = %w[1 true yes].include?(ENV['DISPLAY_CONSOLE'].to_s.downcase)
 
 host_memory = `grep MemTotal /proc/meminfo`.split[1].to_i / 1024
 # MemTotal shifts by a few MiB between host kernels. A changed v.memory makes

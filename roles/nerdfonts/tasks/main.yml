@@ -1,4 +1,11 @@
 ---
+# unarchive needs unzip for the .zip releases
+- name: Ensure unzip is installed
+  become: true
+  ansible.builtin.dnf:
+    name: unzip
+    state: present
+
 - name: Ensure local fonts directory exists
   ansible.builtin.file:
     state: directory
