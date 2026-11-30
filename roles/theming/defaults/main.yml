@@ -1,5 +1,5 @@
 ---
-theming_nordic_version: "8d09398565686b09fbee5d362a971ed6e0aefb94"
+theming_nordic_version: "v2.2.0"
 # "latest" installs the newest release once and never updates; pin a tag to get upgrades
 theming_nordzy_cursors_version: "latest"
 theming_nordzy_icon_version: "latest"

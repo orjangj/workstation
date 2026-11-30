@@ -2,6 +2,9 @@
 theming_packages:
   - google-rubik-fonts  # hyprlock and the nordlock SDDM theme use Rubik
 
+theming_themes_dir: "{{ ansible_facts['user_dir'] }}/.themes"
+theming_nordic_url: "https://github.com/EliverLara/Nordic/releases/download/{{ theming_nordic_version }}/Nordic.tar.xz"
+
 theming_icons_dir: "{{ ansible_facts['user_dir'] }}/.icons"
 theming_icon_archives:
   - name: nordzy-cursors

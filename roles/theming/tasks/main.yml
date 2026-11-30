@@ -14,11 +14,20 @@
     - ".themes"
     - ".icons"
 
-- name: Clone Nordic theme
-  ansible.builtin.git:
-    repo: https://github.com/EliverLara/Nordic.git
-    dest: "{{ ansible_facts['user_dir'] }}/.themes/Nordic"
-    version: "{{ theming_nordic_version }}"
+# The release asset unpacks to Nordic/. A marker per version: a version bump
+# installs again.
+- name: Install Nordic GTK theme
+  ansible.builtin.unarchive:
+    src: "{{ theming_nordic_url }}"
+    dest: "{{ theming_themes_dir }}"
+    remote_src: true
+    creates: "{{ theming_themes_dir }}/Nordic/.nordic-{{ theming_nordic_version }}"
+
+- name: Record installed Nordic version
+  ansible.builtin.copy:
+    content: ""
+    dest: "{{ theming_themes_dir }}/Nordic/.nordic-{{ theming_nordic_version }}"
+    mode: "0644"
 
 # A marker per archive and version: a version bump installs again
 - name: Install icon and cursor themes
