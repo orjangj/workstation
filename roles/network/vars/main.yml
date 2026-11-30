@@ -1,3 +1,7 @@
 ---
 network_packages:
   - NetworkManager
+  # Wi-Fi (NetworkManager-wifi, wpa_supplicant), Bluetooth and WWAN plugins.
+  # Part of Fedora Workstation, not of a minimal install.
+  - "@networkmanager-submodules"
+  - NetworkManager-tui  # nmtui: connect to Wi-Fi from a terminal

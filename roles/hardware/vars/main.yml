@@ -2,6 +2,10 @@
 hardware_packages:
   - dmidecode
   - linux-firmware
+  # Wi-Fi, audio (SOF), GPU and other device firmware that linux-firmware does
+  # not pull in, e.g. iwlwifi-mvm-firmware and alsa-sof-firmware. Part of
+  # Fedora Workstation, not of a minimal install.
+  - "@hardware-support"
   - lm_sensors
   - smartmontools
   - upower
