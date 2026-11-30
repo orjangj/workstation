@@ -1,171 +1,151 @@
 # Workstation
 
-Ansible-based provisioning for a Hyprland development workstation. Takes a minimal Fedora install to a fully working desktop environment with development tools, theming, and system services configured.
+Ansible provisioning for a Hyprland development workstation on Fedora 44+. It takes a minimal Fedora install to a working desktop: Hyprland (built locally with mock), SDDM with a hyprlock-style login screen, PipeWire, GPU drivers, development tools, theming and your dotfiles. The playbook stops on any other distribution or older release.
 
-## Supported Distributions
+## Install
 
-Fedora 44+ only. The playbook stops on any other distribution or older release.
+### 1. Install Fedora
 
-## Prerequisites
+Use the **Fedora Everything netinstall ISO** (Fedora 44 or newer; on the Fedora download site under "Everything", network installer). In the installer:
 
-A minimal Fedora 44+ install with a user account and network access. `bootstrap.sh` installs Ansible from the Fedora repos; the playbook is tested with that version (ansible-core 2.20). DNF parallel downloads and fastest mirror are configured automatically by the playbook.
+- **Software Selection:** "Minimal Install". No add-ons needed; the playbook installs the rest.
+- **User Creation:** create your user and tick **"Add administrative privileges to this user account"** (wheel group). The playbook needs sudo.
+- **Installation Destination:** the default btrfs layout works; disk encryption is optional.
 
-## Quick Start
+The Workstation ISO also works, but brings GNOME and GDM along (see [Existing install](#existing-install)).
 
-1. **Get the repository**:
+After the first boot, use **Ethernet** (a dock's port works): the minimal system may lack the Wi-Fi plugin and firmware until the playbook adds them.
 
-   ```bash
-   sudo dnf install git
-   git clone https://github.com/orjangj/workstation.git
-   cd workstation
-   ```
-
-2. **Bootstrap** (installs Ansible, make and the lint tools, and enables the pre-commit hook):
-
-   ```bash
-   bash bootstrap.sh
-   ```
-
-3. **Run full provisioning**:
-
-   ```bash
-   make converge
-   ```
-
-   Asks for the sudo password once. The first run builds the Hyprland stack with mock, which takes a long time, and on NVIDIA hosts waits for the driver's kernel module to build. Repos (dotfiles, projects, wallpapers) are cloned over HTTPS and need no SSH key; pushes go over SSH (`pushurl`), so add a key before pushing, e.g. with `gh auth login`.
-
-4. **Reboot** (the run ends with a reminder) to start SDDM and log into Hyprland.
-
-## Usage
-
-Run specific roles using tags:
+### 2. Get the repository and bootstrap
 
 ```bash
-ansible-playbook converge.yml --tags neovim
-ansible-playbook converge.yml --tags network,audio,theming
+sudo dnf install git
+git clone https://github.com/orjangj/workstation.git
+cd workstation
+bash bootstrap.sh
 ```
 
-Each role has a tag with its name. Other tags:
+`bootstrap.sh` installs Ansible (ansible-core from the Fedora repos), make and the lint tools, and enables the pre-commit hook.
 
-| Tag | Runs |
-|-----|------|
-| `package` | Base packages from `vars/packages.yml` |
-| `projects` | Clone personal git projects (`projects` in `vars/configs.yml`) |
-| `libvirt` | Same as `virtualization` |
+Using your own dotfiles or a fork? Edit `group_vars/all.yml` first, see [Customize](#customize).
 
-## Project Structure
+### 3. Provision
 
+```bash
+make converge
 ```
-converge.yml              Main playbook
-Makefile                  Shortcuts for the commands in this README
-bootstrap.sh              First-time setup script
-ansible.cfg               Ansible configuration
-inventory                 Localhost inventory
-Vagrantfile               VM testing configuration
-scripts/check-packages.py Package list check for a Fedora release
-vars/
-  packages.yml            Base packages
-  configs.yml             Pinned versions and configuration
-roles/
-  <role>/
-    tasks/main.yml        Role tasks
-    vars/main.yml         Role-internal variables (packages, etc.)
-    defaults/main.yml     User-overridable defaults
+
+Asks for the sudo password once. The first run takes a long time: it builds the Hyprland stack with mock, and on NVIDIA hosts waits for the driver's kernel module to build. Repos (dotfiles, projects, wallpapers) are cloned over HTTPS, so no SSH key is needed yet.
+
+### 4. Reboot and log in
+
+Reboot when the run ends with "Reboot to load new drivers, start the login manager and apply group changes". Then:
+
+1. In SDDM, pick the **Hyprland** session (not "Hyprland (uwsm-managed)": the dotfiles start their services themselves) and log in. The login also unlocks the GNOME keyring.
+2. Connect to Wi-Fi with `nmtui` if needed.
+3. Set up GitHub for pushing: `gh auth login` (can create and upload an SSH key). Clones push over SSH (`pushurl`) and pull over HTTPS.
+4. Optional: update firmware with `fwupdmgr update`.
+
+## Existing install
+
+The playbook also runs on an existing Fedora 44+ system, e.g. a Workstation install. Check what it would change first:
+
+```bash
+make check-diff
 ```
+
+Things to know:
+
+- SDDM replaces GDM as the login manager on the next boot; GNOME stays installed and remains selectable as a session. To go back: `sudo systemctl enable gdm --force && sudo reboot`.
+- Existing checkouts (dotfiles, projects, wallpapers) are left as they are; the playbook only clones what is missing.
+
+## Customize
+
+Personal settings live in `group_vars/all.yml` and override the role defaults:
+
+| Variable | Purpose |
+|----------|---------|
+| `dotfiles_repo` | Bare git repo checked out into `$HOME` on the first run. The Hyprland, waybar and terminal configs come from here |
+| `projects_repos` | GitHub repos (`owner/name.git`) cloned into `~/projects/git` |
+| `theming_wallpaper_sources` | Git repos cloned into `~/.local/share/backgrounds` |
+| `nerdfonts_version`, `nerdfonts_families` | Nerd Font release and families |
+| `theming_nordzy_cursors_version`, `theming_nordzy_icon_version` | Icon and cursor theme releases. A role default of `latest` installs once and never updates; pin a tag to get upgrades |
+
+Package lists live in each role's `vars/main.yml`; base CLI packages are in `roles/base/vars/main.yml`.
+
+## Day to day
+
+| Command | Does |
+|---------|------|
+| `make converge` | Provision this machine |
+| `make check-diff` | Show what `converge` would change (`--check --diff`) |
+| `make check-upgrade` | Before a Fedora release upgrade: check every package exists in the next release (`RELEASE=46` for another) |
+| `make lint` | Run the pre-commit hooks (ansible-lint, syntax check, shellcheck) |
+| `make tags` | List the playbook's tags |
+
+`TAGS`, `SKIP_TAGS` and `VERBOSE` (`v`, `vv`, ...) apply to `converge` and `check-diff`:
+
+```bash
+make converge TAGS=neovim,theming
+make check-diff TAGS=sddm VERBOSE=v
+```
+
+Each role has a tag with its name; `libvirt` is an alias for `virtualization`. Set `BECOME=` to skip the sudo prompt with passwordless sudo.
+
+**Updates.** Re-running the playbook is safe. It installs missing packages and pinned versions, but does not upgrade the system (`sudo dnf upgrade`) and does not pull the dotfiles or other cloned repos; pull those yourself. Hyprland updates go through the vendored spec files, see `roles/hyprland/files/specs/README.md`.
+
+**Fedora release upgrade.** Run `make check-upgrade` and build Hyprland for the new release before `dnf system-upgrade`; the steps are in the specs README.
 
 ## Roles
 
 | Role | Description |
 |------|-------------|
-| hardware | Base hardware support (firmware, sensors, diagnostics) |
-| network | NetworkManager |
+| base | DNF settings and base CLI packages |
+| hardware | Firmware (`@hardware-support`), sensors, diagnostics |
+| network | NetworkManager with Wi-Fi/Bluetooth/WWAN plugins and nmtui |
 | bluetooth | BlueZ bluetooth stack |
 | audio | PipeWire audio stack with ALSA and PulseAudio compatibility |
-| gpu | Auto-detect GPU vendor (Intel/AMD/NVIDIA) and install drivers |
+| gpu | Auto-detect GPU vendor (Intel/AMD/NVIDIA) and install drivers; RPM Fusion |
 | firewall | firewalld |
 | storage | SSD TRIM timer and zram compressed swap |
-| power | Power profile management (tuned) |
-| hyprland | Hyprland compositor with ecosystem tools (hypridle, hyprlock, hyprpaper, waybar, wofi, etc.). Built locally with mock from `roles/hyprland/files/specs/`, see its README |
-| terminal | Terminal emulators (kitty, foot) and shell configuration (bash/zsh) |
+| power | Power profile management (tuned with tuned-ppd) |
+| hyprland | Hyprland and its tools (hypridle, hyprlock, hyprpaper, waybar, wofi, ...), built locally with mock from `roles/hyprland/files/specs/` |
+| terminal | Terminal emulators (kitty, foot) and bash as login shell |
 | virtualization | QEMU/KVM with virt-manager, Vagrant, Podman, quickemu |
 | devtools | C/C++ and embedded development tools |
 | neovim | Neovim and the external tools its config uses |
 | nerdfonts | Nerd Font families |
-| dotfiles | Deploy dotfiles via bare git repository (first run only; pull updates yourself) |
+| dotfiles | Dotfiles from a bare git repository (first run only) |
 | theming | Nordic GTK theme, Nordzy icons and cursors, Rubik font, wallpapers |
 | xdg | XDG desktop portals and user directories |
-| sddm | SDDM display manager with Hyprland session, the nordlock theme (styled like hyprlock), and keyring unlock at login |
-
-## Configuration
-
-Global configuration lives in two files under `vars/`:
-
-- **`vars/packages.yml`** — Base packages
-- **`vars/configs.yml`** — Pinned tool versions, dotfiles repo URL, wallpaper sources, theme versions
-
-Role defaults can be overridden in `vars/configs.yml`. For example:
-
-```yaml
-nerdfonts_version: "v3.4.0"
-theming_nordzy_cursors_version: "v2.4.0"
-```
-
-Settings worth knowing:
-
-| Variable | Default | Effect |
-|----------|---------|--------|
-| `hyprland_source` | `local` | `local` builds the Hyprland stack with mock; `copr` installs from `hyprland_copr_repo` |
-| `terminal_shell` | `bash` | Login shell: `bash` or `zsh` |
-| `nerdfonts_version`, `theming_nordzy_*_version` | `latest` | `latest` installs once and never updates; pin a tag to get upgrades |
-
-## Make targets
-
-The `Makefile` wraps the commands below. `make` lists the targets:
-
-```bash
-make check-diff TAGS=sddm         # what converge would change (asks for the sudo password)
-make converge SKIP_TAGS=projects  # provision this machine
-make lint                         # pre-commit hooks
-make check-upgrade RELEASE=45     # before a release upgrade: all packages exist?
-```
-
-`TAGS`, `SKIP_TAGS` and `VERBOSE` (`v`, `vv`, ...) apply to `converge` and `check-diff`. Set `BECOME=` to skip the sudo prompt with passwordless sudo.
-
-## Development
-
-Lint, syntax check and shellcheck run as pre-commit hooks. `bootstrap.sh` installs the tools and enables the hook; run them by hand with `make lint`.
-
-Before a Fedora release upgrade, check that every package in the playbook exists in the new release:
-
-```bash
-scripts/check-packages.py 45
-```
+| sddm | SDDM with the nordlock theme (styled like hyprlock) and keyring unlock at login |
+| projects | Personal GitHub projects in `~/projects/git` |
 
 ## Testing
 
-The project includes a Vagrantfile for testing in a VM using the libvirt provider.
+The `Vagrantfile` provisions a Fedora 44 VM with the libvirt provider:
 
 ```bash
-# Spin up a Fedora VM
-vagrant up
-
-# Run specific roles
-TAGS=gpu,theming,sddm vagrant provision
-
-# Enable verbose output
-VERBOSE=v vagrant up
-
-# Launch graphical console
-DISPLAY_CONSOLE=1 vagrant up
-
-# Attach to the display of a running VM
-virt-viewer --connect qemu:///system --attach workstation_fedora
-
-# Copy newer host Hyprland builds into the VM before provisioning
-vagrant rsync
-
-# Tear down
-vagrant destroy
+vagrant up                                # create and provision
+TAGS=gpu,theming,sddm vagrant provision   # re-run specific roles
+VERBOSE=v vagrant provision               # verbose output
+DISPLAY_CONSOLE=1 vagrant up              # open the graphical console
+virt-viewer --connect qemu:///system --attach workstation_fedora  # attach to a running VM
+vagrant rsync                             # copy newer host Hyprland builds into the VM
+vagrant destroy                           # tear down
 ```
 
-The VM automatically uses half the host's RAM and CPU cores, with a 40GB disk and SPICE graphics. If the host has built the Hyprland stack (`/var/lib/hyprland-rpm`), the VM reuses those builds instead of running mock; see `roles/hyprland/files/specs/README.md`.
+The VM gets half the host's RAM and CPU cores, a 40 GB disk and SPICE graphics. If the host has built the Hyprland stack (`/var/lib/hyprland-rpm`), the VM reuses those builds instead of running mock.
+
+## Development
+
+```
+converge.yml              Main playbook: facts, Fedora check, roles, reboot handler
+group_vars/all.yml        Personal configuration
+roles/<role>/             tasks/, vars/ (packages), defaults/ (overridable)
+scripts/check-packages.py Package check behind make check-upgrade
+Makefile, bootstrap.sh    Entry points
+Vagrantfile               VM tests
+```
+
+The pre-commit hooks (ansible-lint, syntax check, shellcheck) run on every commit; `make lint` runs them by hand.
