@@ -12,7 +12,7 @@ Use the **Fedora Everything netinstall ISO** (Fedora 44 or newer; on the Fedora 
 - **User Creation:** create your user and tick **"Add administrative privileges to this user account"** (wheel group). The playbook needs sudo.
 - **Installation Destination:** the default btrfs layout works; disk encryption is optional.
 
-The Workstation ISO also works, but brings GNOME and GDM along (see [Existing install](#existing-install)).
+Installing from another ISO, or running on an existing Fedora system? See [Other flavors](#other-flavors).
 
 After the first boot, use **Ethernet** (a dock's port works): the minimal system may lack the Wi-Fi plugin and firmware until the playbook adds them.
 
@@ -46,18 +46,23 @@ Reboot when the run ends with "Reboot to load new drivers, start the login manag
 3. Set up GitHub for pushing: `gh auth login` (can create and upload an SSH key). Clones push over SSH (`pushurl`) and pull over HTTPS.
 4. Optional: update firmware with `fwupdmgr update`.
 
-## Existing install
+## Other flavors
 
-The playbook also runs on an existing Fedora 44+ system, e.g. a Workstation install. Check what it would change first:
+The playbook also runs on other Fedora 44+ editions and spins, fresh or long installed. It adds Hyprland next to the existing desktop and removes nothing. Check what it would change first:
 
 ```bash
 make check-diff
 ```
 
-Things to know:
+| Flavor | How it works with this project |
+|--------|--------------------------------|
+| Workstation (GNOME) | Works. SDDM replaces GDM on the next boot; GNOME stays installed and selectable as a session. To go back: `sudo systemctl enable gdm --force && sudo reboot` |
+| KDE Plasma | Works; already uses SDDM. The playbook sets the nordlock theme in `/etc/sddm.conf.d/10-nordlock.conf`; SDDM settings changed in Plasma's System Settings (`kde_settings.conf`) sort after it and win. Unverified on a Plasma install |
+| Other desktop spins (Xfce, Cinnamon, Sway, ...) | Works. Their login manager is replaced by SDDM; the desktop stays selectable as a session |
+| Server | Works, but brings Cockpit and other server defaults you do not need |
+| Atomic desktops (Silverblue, Kinoite, Sway Atomic, ...) | Not supported: the system is read-only and installs software with rpm-ostree, while the playbook uses dnf |
 
-- SDDM replaces GDM as the login manager on the next boot; GNOME stays installed and remains selectable as a session. To go back: `sudo systemctl enable gdm --force && sudo reboot`.
-- Existing checkouts (dotfiles, projects, wallpapers) are left as they are; the playbook only clones what is missing.
+On every flavor, existing checkouts (dotfiles, projects, wallpapers) are left as they are; the playbook only clones what is missing. Existing dotfiles in `$HOME` are overwritten by the first dotfiles checkout.
 
 ## Customize
 
