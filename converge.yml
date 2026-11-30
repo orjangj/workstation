@@ -4,10 +4,6 @@
   gather_facts: false
   hosts: all
 
-  vars_files:
-    - vars/packages.yml
-    - vars/configs.yml
-
   pre_tasks:
     - name: Gather facts
       ansible.builtin.setup:
@@ -26,23 +22,8 @@
           {{ ansible_facts['distribution_major_version'] }}
       tags: [always]
 
-    - name: Optimize DNF configuration
-      become: true
-      ansible.builtin.blockinfile:
-        path: /etc/dnf/dnf.conf
-        block: |
-          max_parallel_downloads=10
-          fastestmirror=True
-      tags: [always]
-
-    - name: Ensure base packages are installed
-      become: true
-      ansible.builtin.dnf:
-        name: "{{ base_packages }}"
-        state: present
-      tags: [package]
-
   roles:
+    - { role: base, tags: base }
     - { role: hardware, tags: hardware }
     - { role: network, tags: network }
     - { role: bluetooth, tags: bluetooth }
@@ -61,31 +42,7 @@
     - { role: theming, tags: theming }
     - { role: xdg, tags: xdg }
     - { role: sddm, tags: sddm }
-
-  tasks:
-    # Pull over HTTPS (no key needed on a fresh machine), push over SSH
-    - name: Clone personal git projects
-      ansible.builtin.git:
-        repo: "https://github.com/{{ item }}"
-        depth: 1
-        dest: "{{ ansible_facts['user_dir'] }}/projects/git/{{ item | basename | replace('.git', '') }}"
-        version: "master"
-        update: false
-      loop: "{{ projects }}"
-      register: projects_clone
-      tags: [projects]
-
-    - name: Set the project push URLs
-      community.general.git_config:
-        repo: "{{ ansible_facts['user_dir'] }}/projects/git/{{ item.item | basename | replace('.git', '') }}"
-        scope: local
-        name: remote.origin.pushurl
-        value: "git@github.com:{{ item.item }}"
-      loop: "{{ projects_clone.results }}"
-      loop_control:
-        label: "{{ item.item }}"
-      when: item.changed
-      tags: [projects]
+    - { role: projects, tags: projects }
 
   handlers:
     - name: Reboot required

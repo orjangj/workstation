@@ -1,0 +1,4 @@
+---
+# GitHub repos (owner/name.git) cloned into projects_dir
+projects_repos: []
+projects_dir: "{{ ansible_facts['user_dir'] }}/projects/git"

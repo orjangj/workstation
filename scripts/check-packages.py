@@ -4,8 +4,7 @@
 Usage: scripts/check-packages.py [RELEASEVER]   (default: the running release)
 
 Run before `dnf system-upgrade` with the target release to find renamed or
-retired packages. Reads vars/packages.yml and roles/*/vars/main.yml. Packages
-built locally by the hyprland role and @groups are skipped. Queries the repos
+retired packages. Reads roles/*/vars/main.yml. Packages built locally by the hyprland role and @groups are skipped. Queries the repos
 enabled on this host, so RPM Fusion packages only resolve where it is enabled.
 """
 import pathlib
@@ -29,7 +28,7 @@ hyprland = yaml.safe_load((root / "roles/hyprland/defaults/main.yml").read_text(
 local = set(hyprland["hyprland_local_specs"]) | set(hyprland["hyprland_local_install"])
 
 wanted = {}  # package -> source list
-files = [root / "vars/packages.yml", *sorted(root.glob("roles/*/vars/main.yml"))]
+files = sorted(root.glob("roles/*/vars/main.yml"))
 for path in files:
     for key, packages in lists_in(path):
         for pkg in packages:

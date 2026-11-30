@@ -1,0 +1,22 @@
+---
+# Pull over HTTPS (no key needed on a fresh machine), push over SSH
+- name: Clone personal git projects
+  ansible.builtin.git:
+    repo: "https://github.com/{{ item }}"
+    depth: 1
+    dest: "{{ projects_dir }}/{{ item | basename | replace('.git', '') }}"
+    version: "master"
+    update: false
+  loop: "{{ projects_repos }}"
+  register: projects_clone
+
+- name: Set the project push URLs
+  community.general.git_config:
+    repo: "{{ projects_dir }}/{{ item.item | basename | replace('.git', '') }}"
+    scope: local
+    name: remote.origin.pushurl
+    value: "git@github.com:{{ item.item }}"
+  loop: "{{ projects_clone.results }}"
+  loop_control:
+    label: "{{ item.item }}"
+  when: item.changed

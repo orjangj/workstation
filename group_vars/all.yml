@@ -1,7 +1,7 @@
 ---
 dotfiles_repo: "https://github.com/orjangj/dotfiles.git"
-# GitHub repos cloned to ~/projects/git (projects tag)
-projects:
+# GitHub repos cloned to ~/projects/git (projects role)
+projects_repos:
   - "orjangj/neotest-ctest.git"
   - "orjangj/polar.nvim.git"
 theming_wallpaper_sources:

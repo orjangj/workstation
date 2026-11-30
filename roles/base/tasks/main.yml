@@ -1,0 +1,14 @@
+---
+- name: Optimize DNF configuration
+  become: true
+  ansible.builtin.blockinfile:
+    path: /etc/dnf/dnf.conf
+    block: |
+      max_parallel_downloads=10
+      fastestmirror=True
+
+- name: Ensure base packages are installed
+  become: true
+  ansible.builtin.dnf:
+    name: "{{ base_packages }}"
+    state: present
