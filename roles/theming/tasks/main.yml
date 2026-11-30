@@ -46,9 +46,12 @@
     state: directory
     mode: "0755"
 
+# Clone once, then the checkout belongs to the user: an existing clone keeps its
+# remote (e.g. an SSH origin) and local changes; pull to update.
 - name: Download wallpaper sources  # noqa: latest[git] - wallpapers track the default branch
   ansible.builtin.git:
     repo: "{{ item }}"
     depth: 1
     dest: "{{ theming_wallpaper_dest }}/{{ item | basename }}"
+    update: false
   loop: "{{ theming_wallpaper_sources }}"

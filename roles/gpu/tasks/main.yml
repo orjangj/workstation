@@ -12,6 +12,7 @@
     cmd: set -o pipefail && lspci -nn | grep -E 'VGA|3D|Display'
     executable: /bin/bash
   register: gpu_lspci_output
+  check_mode: false
   changed_when: false
   failed_when: false
 
