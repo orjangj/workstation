@@ -70,6 +70,7 @@ Each role lives in `roles/<name>/` with standard Ansible structure (`tasks/main.
 - **Self-contained roles**: Each role owns all its packages and dependencies
 - **Hyprland**: Fedora does not ship Hyprland. `hyprland_source: local` (default) builds the stack with mock from vendored spec files in `roles/hyprland/files/specs/` into a local dnf repo; `hyprland_source: copr` uses `hyprland_copr_repo`
 - **User-aware paths**: Uses `ansible_facts['user_dir']` and `ansible_facts['user_id']` (`inject_facts_as_vars = false`, so bare `ansible_*` facts are undefined); distinguishes vagrant test users from real users for git clone URLs (HTTPS vs SSH)
+- **Reboot notice**: tasks whose effect needs a reboot or new login notify the play-level `Reboot required` handler
 - **Idempotent tasks**: All tasks designed to be safely re-run
 - **Variable namespacing**: Role variables are prefixed with `<role_name>_`
 

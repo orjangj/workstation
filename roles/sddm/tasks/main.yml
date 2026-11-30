@@ -71,3 +71,4 @@
     cmd: systemctl enable sddm --force
   changed_when: true
   when: sddm_display_manager.stat.lnk_source | default('') != '/usr/lib/systemd/system/sddm.service'
+  notify: Reboot required

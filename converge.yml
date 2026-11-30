@@ -76,3 +76,8 @@
         - "orjangj/neotest-ctest.git"
         - "orjangj/polar.nvim.git"
       tags: [projects]
+
+  handlers:
+    - name: Reboot required
+      ansible.builtin.debug:
+        msg: "Reboot to load new drivers, start the login manager and apply group changes"

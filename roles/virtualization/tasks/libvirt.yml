@@ -11,3 +11,4 @@
     name: "{{ virtualization_user }}"
     groups: libvirt
     append: true
+  notify: Reboot required

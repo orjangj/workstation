@@ -20,6 +20,7 @@
     name: "{{ ansible_facts['user_id'] }}"
     groups: mock
     append: true
+  notify: Reboot required
 
 - name: Ensure build directories exist
   become: true

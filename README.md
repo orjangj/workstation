@@ -29,12 +29,12 @@ A minimal Fedora 44+ install with a user account and network access. `bootstrap.
 3. **Run full provisioning**:
 
    ```bash
-   ansible-playbook converge.yml
+   make converge
    ```
 
-   The first run builds the Hyprland stack with mock, which takes a long time. The final `projects` step clones personal repos over SSH and needs a GitHub SSH key; skip it with `--skip-tags projects`.
+   Asks for the sudo password once. The first run builds the Hyprland stack with mock, which takes a long time. The final `projects` step clones personal repos over SSH and needs a GitHub SSH key; skip it with `--skip-tags projects`.
 
-4. **Reboot** to start SDDM and log into Hyprland.
+4. **Reboot** (the run ends with a reminder) to start SDDM and log into Hyprland.
 
 ## Usage
 
