@@ -1,8 +1,10 @@
 ---
-- name: Ensure pciutils is installed
+- name: Ensure pciutils and distribution GPG keys are installed
   become: true
   ansible.builtin.dnf:
-    name: pciutils
+    name:
+      - pciutils
+      - distribution-gpg-keys
     state: present
 
 - name: Gather VGA/3D controller information
@@ -19,6 +21,17 @@
     gpu_vendor_amd: "{{ 'AMD/ATI' in gpu_lspci_output.stdout }}"
     gpu_vendor_nvidia: "{{ 'NVIDIA' in gpu_lspci_output.stdout }}"
 
+# The release RPMs are signed with the RPM Fusion keys that Fedora ships in
+# distribution-gpg-keys; import them so dnf verifies the download.
+- name: Ensure RPM Fusion GPG keys are imported
+  become: true
+  ansible.builtin.rpm_key:
+    key: "/usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-{{ item }}-fedora-{{ ansible_facts['distribution_major_version'] }}"
+    state: present
+  loop:
+    - free
+    - nonfree
+
 # NVIDIA drivers and the full intel-media-driver come from RPM Fusion
 - name: Ensure RPM Fusion is enabled
   become: true
@@ -27,7 +40,6 @@
       - "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-{{ ansible_facts['distribution_major_version'] }}.noarch.rpm"
       - "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-{{ ansible_facts['distribution_major_version'] }}.noarch.rpm"
     state: present
-    disable_gpg_check: true
 
 - name: Ensure Intel GPU drivers are installed
   become: true
