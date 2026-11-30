@@ -62,3 +62,28 @@
     name: "{{ gpu_packages_nvidia }}"
     state: present
   when: gpu_vendor_nvidia
+
+# akmod-nvidia builds the kernel module in the background after install. A
+# reboot before it finishes boots without the driver, so build it here and wait.
+- name: Check for an NVIDIA kernel module for the running kernel
+  ansible.builtin.command:
+    cmd: "modinfo -F version -k {{ ansible_facts['kernel'] }} nvidia"
+  register: gpu_nvidia_module
+  changed_when: false
+  failed_when: false
+  check_mode: false
+  when: gpu_vendor_nvidia
+
+- name: Build the NVIDIA kernel module
+  become: true
+  ansible.builtin.command:
+    cmd: "akmods --force --kernels {{ ansible_facts['kernel'] }}"
+  changed_when: true
+  when: gpu_vendor_nvidia and gpu_nvidia_module.rc != 0
+  notify: Reboot required
+
+- name: Verify the NVIDIA kernel module is built
+  ansible.builtin.command:
+    cmd: "modinfo -F version -k {{ ansible_facts['kernel'] }} nvidia"
+  changed_when: false
+  when: gpu_vendor_nvidia and gpu_nvidia_module.rc != 0
