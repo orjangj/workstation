@@ -8,6 +8,8 @@ Ansible-based Linux workstation provisioning. Automates setup of a complete Hypr
 
 ## Commands
 
+`make` lists `Makefile` targets that wrap the commands below (`make check-diff`, `make converge`, `make lint`, `make check-upgrade`; variables `TAGS`, `SKIP_TAGS`, `VERBOSE`, `BECOME`, `RELEASE`).
+
 **Bootstrap (bare system first-time setup):**
 ```bash
 bash bootstrap.sh

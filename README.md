@@ -20,7 +20,7 @@ A minimal Fedora 44+ install with a user account and network access. `bootstrap.
    cd workstation
    ```
 
-2. **Bootstrap** (installs Ansible and minimal dependencies):
+2. **Bootstrap** (installs Ansible, make and the lint tools, and enables the pre-commit hook):
 
    ```bash
    bash bootstrap.sh
@@ -57,6 +57,7 @@ Each role has a tag with its name. Other tags:
 
 ```
 converge.yml              Main playbook
+Makefile                  Shortcuts for the commands in this README
 bootstrap.sh              First-time setup script
 ansible.cfg               Ansible configuration
 inventory                 Localhost inventory
@@ -117,15 +118,22 @@ Settings worth knowing:
 | `terminal_shell` | `bash` | Login shell: `bash` or `zsh` |
 | `nerdfonts_version`, `theming_nordzy_*_version` | `latest` | `latest` installs once and never updates; pin a tag to get upgrades |
 
-## Development
+## Make targets
 
-Lint, syntax check and shellcheck run as pre-commit hooks:
+The `Makefile` wraps the commands below. `make` lists the targets:
 
 ```bash
-sudo dnf install pre-commit python3-ansible-lint ShellCheck
-pre-commit install
-pre-commit run --all-files   # run once by hand
+make check-diff TAGS=sddm         # what converge would change (asks for the sudo password)
+make converge SKIP_TAGS=projects  # provision this machine
+make lint                         # pre-commit hooks
+make check-upgrade RELEASE=45     # before a release upgrade: all packages exist?
 ```
+
+`TAGS`, `SKIP_TAGS` and `VERBOSE` (`v`, `vv`, ...) apply to `converge` and `check-diff`. Set `BECOME=` to skip the sudo prompt with passwordless sudo.
+
+## Development
+
+Lint, syntax check and shellcheck run as pre-commit hooks. `bootstrap.sh` installs the tools and enables the hook; run them by hand with `make lint`.
 
 Before a Fedora release upgrade, check that every package in the playbook exists in the new release:
 
