@@ -21,6 +21,10 @@
     creates: "{{ nerdfonts_dir }}/.nerdfonts-{{ item }}-{{ nerdfonts_version }}"
   loop: "{{ nerdfonts_families }}"
   register: nerdfonts_install
+  # GitHub's signed download redirects fail now and then (HTTP 618 jwt:expired)
+  until: nerdfonts_install is succeeded
+  retries: 3
+  delay: 5
 
 - name: Record installed Nerd Font versions
   ansible.builtin.copy:

@@ -22,6 +22,11 @@
     dest: "{{ theming_themes_dir }}"
     remote_src: true
     creates: "{{ theming_themes_dir }}/Nordic/.nordic-{{ theming_nordic_version }}"
+  register: theming_nordic_install
+  # GitHub's signed download redirects fail now and then (HTTP 618 jwt:expired)
+  until: theming_nordic_install is succeeded
+  retries: 3
+  delay: 5
 
 - name: Record installed Nordic version
   ansible.builtin.copy:
@@ -39,6 +44,10 @@
   loop: "{{ theming_icon_archives }}"
   loop_control:
     label: "{{ item.name }} {{ item.version }}"
+  register: theming_icon_install
+  until: theming_icon_install is succeeded
+  retries: 3
+  delay: 5
 
 - name: Record installed icon and cursor theme versions
   ansible.builtin.copy:
