@@ -1,5 +1,11 @@
 ---
 theming_nordic_version: "v2.2.0"
+# GTK interface settings, written to dconf (GTK3 on Wayland reads these, not
+# ~/.config/gtk-3.0/settings.ini); keep settings.ini in dotfiles in sync
+theming_gtk_theme: "Nordic"
+theming_icon_theme: "Nordzy"
+theming_cursor_theme: "Nordzy-cursors"
+theming_font: "Ubuntu Nerd Font 10"  # nerdfonts_families must include Ubuntu
 # "latest" installs the newest release once and never updates; pin a tag to get upgrades
 theming_nordzy_cursors_version: "latest"
 theming_nordzy_icon_version: "latest"

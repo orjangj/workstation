@@ -58,6 +58,17 @@
   loop_control:
     label: "{{ item.name }} {{ item.version }}"
 
+# GTK3 on Wayland takes these from dconf when the org.gnome.desktop.interface
+# schema is installed (xdg-desktop-portal-gtk pulls it in); settings.ini is
+# only the fallback
+- name: Set GTK interface settings
+  community.general.dconf:
+    key: "/org/gnome/desktop/interface/{{ item.key }}"
+    value: "'{{ item.value }}'"
+  loop: "{{ theming_interface_settings | dict2items }}"
+  loop_control:
+    label: "{{ item.key }}={{ item.value }}"
+
 - name: Ensure wallpaper download directory exists
   ansible.builtin.file:
     path: "{{ theming_wallpaper_dest }}"
