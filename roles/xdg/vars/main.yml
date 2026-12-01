@@ -6,3 +6,4 @@ xdg_packages:
   - xdg-user-dirs
   - xdg-utils
 xdg_file_manager: thunar.desktop
+xdg_web_browser: org.mozilla.firefox.desktop  # installed by the base role

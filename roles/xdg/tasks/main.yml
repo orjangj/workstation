@@ -22,3 +22,17 @@
     cmd: xdg-mime default {{ xdg_file_manager }} inode/directory
   when: xdg_file_manager_current.stdout != xdg_file_manager
   changed_when: true
+
+- name: Read the default web browser
+  ansible.builtin.command:
+    cmd: xdg-settings get default-web-browser
+  register: xdg_web_browser_current
+  changed_when: false
+  check_mode: false
+
+# Sets http, https, about, unknown and text/html in ~/.config/mimeapps.list
+- name: Set the default web browser
+  ansible.builtin.command:
+    cmd: xdg-settings set default-web-browser {{ xdg_web_browser }}
+  when: xdg_web_browser_current.stdout != xdg_web_browser
+  changed_when: true
