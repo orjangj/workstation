@@ -87,3 +87,22 @@
     cmd: "modinfo -F version -k {{ ansible_facts['kernel'] }} nvidia"
   changed_when: false
   when: gpu_vendor_nvidia and gpu_nvidia_module.rc != 0
+
+# Hybrid laptops (Intel + NVIDIA): power the dGPU down in s2idle suspend (S0ix,
+# off by default). Runtime D3 at idle needs no option on Ampere and newer (the
+# default 0x03 enables it), but kernel 7.3 breaks it in the driver's probe:
+# https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1507
+# The modules load from the root filesystem (RPM Fusion keeps them out of the
+# initramfs), so a reboot applies it.
+- name: Configure NVIDIA suspend power management
+  become: true
+  ansible.builtin.copy:
+    dest: /etc/modprobe.d/nvidia-pm.conf
+    content: |
+      # Managed by the workstation gpu role
+      options nvidia NVreg_EnableS0ixPowerManagement=1
+    owner: root
+    group: root
+    mode: "0644"
+  when: gpu_vendor_nvidia and gpu_vendor_intel
+  notify: Reboot required
