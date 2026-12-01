@@ -56,6 +56,24 @@ Rectangle {
         password.forceActiveFocus();
     }
 
+    // The open list, or null; keys go to it while it is open
+    function openPicker() {
+        if (sessionPicker.visible) return sessionPicker;
+        if (userPicker.visible) return userPicker;
+        if (powerPicker.visible) return powerPicker;
+        return null;
+    }
+
+    // Show one list (closing the others), or close it when it is already open
+    function togglePicker(picker) {
+        var show = !picker.visible;
+        sessionPicker.visible = false;
+        userPicker.visible = false;
+        powerPicker.visible = false;
+        picker.visible = show;
+        password.forceActiveFocus();
+    }
+
     function runPowerAction(label) {
         if (label === "Suspend") sddm.suspend();
         else if (label === "Reboot") sddm.reboot();
@@ -89,12 +107,29 @@ Rectangle {
         }
     }
 
-    // Drop-up list of names; the current entry is drawn in the accent color
+    // Drop-up list of names; the current entry is drawn in the accent color.
+    // Keyboard: move() shifts the highlight, pick() selects the highlighted entry.
     component PickerList: Rectangle {
         id: picker
         property var items: []
         property int current: -1
+        property int highlighted: -1
         signal picked(int index)
+
+        function move(step) {
+            if (items.length > 0)
+                highlighted = (highlighted + step + items.length) % items.length;
+        }
+
+        function pick() {
+            if (highlighted < 0)
+                return;
+            visible = false;
+            picked(highlighted);
+        }
+
+        // Start the highlight on the current entry, or the first one
+        onVisibleChanged: if (visible) highlighted = current >= 0 ? current : 0
         visible: false
         width: 240
         height: pickerColumn.implicitHeight + 16
@@ -112,7 +147,8 @@ Rectangle {
                     width: picker.width - 16
                     height: 32
                     radius: height / 2
-                    color: itemArea.containsMouse ? Qt.lighter(config.entryBackground, 1.3) : "transparent"
+                    color: itemArea.containsMouse || index === picker.highlighted
+                           ? Qt.lighter(config.entryBackground, 1.3) : "transparent"
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         x: 14
@@ -294,19 +330,28 @@ Rectangle {
             KeyNavigation.backtab: username
 
             onTextEdited: root.failed = false
-            Keys.onReturnPressed: root.login()
-            Keys.onEnterPressed: root.login()
+            // With a list open, Up/Down/Enter/Esc work the list; otherwise
+            // Up/Down switch user, Enter logs in and Esc clears the password.
+            // F1 power menu, F2 sessions, F3 users.
+            Keys.onReturnPressed: root.openPicker() ? root.openPicker().pick() : root.login()
+            Keys.onEnterPressed: root.openPicker() ? root.openPicker().pick() : root.login()
             Keys.onEscapePressed: {
-                if (sessionPicker.visible || userPicker.visible || powerPicker.visible)
+                if (root.openPicker())
                     root.closePickers();
                 else
                     text = "";
             }
-            Keys.onUpPressed: root.cycleUser(-1)
-            Keys.onDownPressed: root.cycleUser(1)
+            Keys.onUpPressed: root.openPicker() ? root.openPicker().move(-1) : root.cycleUser(-1)
+            Keys.onDownPressed: root.openPicker() ? root.openPicker().move(1) : root.cycleUser(1)
             Keys.onPressed: function (event) {
-                if (event.key === Qt.Key_F2) {
-                    sessionPicker.visible = !sessionPicker.visible;
+                if (event.key === Qt.Key_F1 && powerButton.visible) {
+                    root.togglePicker(powerPicker);
+                    event.accepted = true;
+                } else if (event.key === Qt.Key_F2) {
+                    root.togglePicker(sessionPicker);
+                    event.accepted = true;
+                } else if (event.key === Qt.Key_F3 && root.userNames.length > 1) {
+                    root.togglePicker(userPicker);
                     event.accepted = true;
                 }
             }
@@ -332,11 +377,7 @@ Rectangle {
             enabled: root.userNames.length > 1
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
-            onClicked: {
-                sessionPicker.visible = false;
-                powerPicker.visible = false;
-                userPicker.visible = !userPicker.visible;
-            }
+            onClicked: root.togglePicker(userPicker)
         }
     }
 
@@ -348,11 +389,7 @@ Rectangle {
         anchors.margins: 30
         visible: root.powerLabels.length > 0
         active: powerPicker.visible
-        onClicked: {
-            sessionPicker.visible = false;
-            userPicker.visible = false;
-            powerPicker.visible = !powerPicker.visible;
-        }
+        onClicked: root.togglePicker(powerPicker)
 
         Canvas {
             anchors.fill: parent
@@ -384,11 +421,7 @@ Rectangle {
         anchors.bottom: parent.bottom
         anchors.margins: 30
         active: sessionPicker.visible
-        onClicked: {
-            userPicker.visible = false;
-            powerPicker.visible = false;
-            sessionPicker.visible = !sessionPicker.visible;
-        }
+        onClicked: root.togglePicker(sessionPicker)
 
         Canvas {
             id: cog
@@ -417,6 +450,29 @@ Rectangle {
                 ctx.fill();
             }
         }
+    }
+
+    // Key hints beside the buttons, for use without a mouse
+    component KeyHint: Text {
+        color: config.text
+        opacity: 0.5
+        font.family: config.font
+        font.pointSize: 10
+    }
+
+    KeyHint {
+        visible: powerButton.visible
+        anchors.left: powerButton.right
+        anchors.leftMargin: 10
+        anchors.verticalCenter: powerButton.verticalCenter
+        text: "F1"
+    }
+
+    KeyHint {
+        anchors.right: cogButton.left
+        anchors.rightMargin: 10
+        anchors.verticalCenter: cogButton.verticalCenter
+        text: "F2"
     }
 
     // Clicking anywhere outside an open list closes it

@@ -41,7 +41,7 @@ Asks for the sudo password once. The first run takes a long time: it builds the 
 
 Reboot when the run ends with "Reboot to load new drivers, start the login manager and apply group changes". Then:
 
-1. In SDDM, pick the **Hyprland** session (not "Hyprland (uwsm-managed)": the dotfiles start their services themselves) and log in. The login also unlocks the GNOME keyring.
+1. In SDDM, pick the **Hyprland** session (not "Hyprland (uwsm-managed)": the dotfiles start their services themselves) and log in. The login also unlocks the GNOME keyring. The login screen works from the keyboard: F1 power menu, F2 session list, F3 user list; Up/Down and Enter pick an entry, Esc closes the list. The weston-based greeter may show no mouse pointer (seen on an Intel/NVIDIA ThinkPad and in the Vagrant VM).
 2. Connect to Wi-Fi with `nmtui` if needed.
 3. Set up GitHub for pushing: `gh auth login` (can create and upload an SSH key). Clones push over SSH (`pushurl`) and pull over HTTPS.
 4. Optional: update firmware with `fwupdmgr update`.
