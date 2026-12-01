@@ -4,6 +4,9 @@ xdg_packages:
   - gvfs-archive  # Thunar: archives, phones (MTP) and SMB shares through gvfs
   - gvfs-mtp
   - gvfs-smb
+  - gnome-disk-utility  # GTK3 (Nordic-themed): format, partition, SMART, write images
+  - qalculate  # qalc: the same calculator in the terminal
+  - qalculate-gtk  # GTK3 (Nordic-themed) calculator with unit conversion
   - xdg-desktop-portal
   - xdg-desktop-portal-gtk
   - xdg-user-dirs
