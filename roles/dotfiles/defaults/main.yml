@@ -1,5 +1,8 @@
 ---
 dotfiles_repo: ""
-dotfiles_repo_dest: "{{ ansible_facts['user_dir'] }}/dotfiles"
-dotfiles_work_tree: "{{ ansible_facts['user_dir'] }}"
+dotfiles_dest: "{{ ansible_facts['user_dir'] }}/projects/git/dotfiles"
 dotfiles_version: "HEAD"
+# Fresh-install files the repo replaces; removed only while identical to /etc/skel
+dotfiles_skel_files:
+  - .bashrc
+  - .bash_profile

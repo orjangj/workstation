@@ -5,34 +5,73 @@
     fail_msg: "Set dotfiles_repo (group_vars/all.yml or -e dotfiles_repo=<url>)"
     quiet: true
 
-# Only the first run checks out the dotfiles. After that the repo belongs to the
-# user (pull and commit from $HOME), so a run never overwrites local edits.
-- name: "Clone dotfiles bare repository"
+- name: Ensure GNU Stow is installed
+  become: true
+  ansible.builtin.dnf:
+    name: stow
+    state: present
+
+# Clone once, then the checkout belongs to the user: pull and commit there, so a
+# run never overwrites local edits.
+- name: Clone dotfiles repository
   ansible.builtin.git:
     repo: "{{ dotfiles_repo }}"
-    bare: true
-    dest: "{{ dotfiles_repo_dest }}"
+    dest: "{{ dotfiles_dest }}"
     version: "{{ dotfiles_version }}"
     update: false
   register: dotfiles_clone
 
-- name: "Ensure bare repository contents are present"  # noqa: command-instead-of-module - git module cannot check out a bare repo into a separate work tree
-  ansible.builtin.command:
-    cmd: "/usr/bin/git --git-dir={{ dotfiles_repo_dest }} --work-tree={{ dotfiles_work_tree }} checkout -f"
-  changed_when: true
-  when: dotfiles_clone.changed
-
 # Pull over HTTPS (no key needed on a fresh machine), push over SSH
 - name: Set the dotfiles push URL
   community.general.git_config:
-    repo: "{{ dotfiles_repo_dest }}"
+    repo: "{{ dotfiles_dest }}"
     scope: local
     name: remote.origin.pushurl
     value: "{{ dotfiles_repo | regex_replace('^https://github.com/', 'git@github.com:') }}"
   when: dotfiles_clone.changed and dotfiles_repo is match('https://github.com/')
 
-- name: "Ensure untracked config files do not show"  # noqa: command-instead-of-module - git module has no config support
+- name: Read skeleton files
+  ansible.builtin.stat:
+    path: "/etc/skel/{{ item }}"
+  loop: "{{ dotfiles_skel_files }}"
+  register: dotfiles_skel
+
+- name: Read home copies of skeleton files
+  ansible.builtin.stat:
+    path: "{{ ansible_facts['user_dir'] }}/{{ item }}"
+  loop: "{{ dotfiles_skel_files }}"
+  register: dotfiles_skel_home
+
+# Stow aborts on any plain file in the way. Remove only untouched skeleton
+# copies; an edited file stays and makes stow fail loudly.
+- name: Remove unedited skeleton files the dotfiles replace
+  ansible.builtin.file:
+    path: "{{ item.1.stat.path }}"
+    state: absent
+  loop: "{{ dotfiles_skel.results | zip(dotfiles_skel_home.results) }}"
+  loop_control:
+    label: "{{ item.0.item }}"
+  when:
+    - item.0.stat.exists
+    - item.1.stat.exists
+    - item.1.stat.isreg
+    - item.1.stat.checksum == item.0.stat.checksum
+
+# Top-level directories are the packages (find skips hidden ones such as .git)
+- name: Find dotfiles packages
+  ansible.builtin.find:
+    paths: "{{ dotfiles_dest }}"
+    file_type: directory
+  register: dotfiles_packages
+
+# .stowrc in the repo sets the target and --no-folding. A plain stow (no -R)
+# prints LINK only for new links, so a second run reports no change. Check mode
+# runs stow -n to show what would be linked.
+- name: Link dotfiles packages
   ansible.builtin.command:
-    cmd: "/usr/bin/git --git-dir={{ dotfiles_repo_dest }} --work-tree={{ dotfiles_work_tree }} config --local status.showUntrackedFiles no"
-  changed_when: false
-  when: dotfiles_clone.changed
+    cmd: "stow -v {{ '-n' if ansible_check_mode else '' }} {{ dotfiles_packages.files | map(attribute='path') | map('basename') | sort | join(' ') }}"
+    chdir: "{{ dotfiles_dest }}"
+  register: dotfiles_stow
+  changed_when: "'LINK:' in dotfiles_stow.stderr"
+  check_mode: false
+  when: dotfiles_packages.matched > 0  # check mode on a fresh install: no clone yet

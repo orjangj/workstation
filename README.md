@@ -62,7 +62,7 @@ make check-diff
 | Server | Works, but brings Cockpit and other server defaults you do not need |
 | Atomic desktops (Silverblue, Kinoite, Sway Atomic, ...) | Not supported: the system is read-only and installs software with rpm-ostree, while the playbook uses dnf |
 
-On every flavor, existing checkouts (dotfiles, projects, wallpapers) are left as they are; the playbook only clones what is missing. Existing dotfiles in `$HOME` are overwritten by the first dotfiles checkout.
+On every flavor, existing checkouts (dotfiles, projects, wallpapers) are left as they are; the playbook only clones what is missing. Dotfiles are linked into `$HOME` with GNU Stow; unedited `/etc/skel` copies of `.bashrc` and `.bash_profile` are removed first, any other file in the way stops the run without changes.
 
 ## Customize
 
@@ -70,7 +70,7 @@ Personal settings live in `group_vars/all.yml` and override the role defaults:
 
 | Variable | Purpose |
 |----------|---------|
-| `dotfiles_repo` | Bare git repo checked out into `$HOME` on the first run. The Hyprland, waybar and terminal configs come from here |
+| `dotfiles_repo` | Git repo of GNU Stow packages, cloned to `~/projects/git/dotfiles` on the first run and linked into `$HOME`. The Hyprland, waybar and terminal configs come from here |
 | `projects_repos` | GitHub repos (`owner/name.git`) cloned into `~/projects/git` |
 | `theming_wallpaper_sources` | Git repos cloned into `~/.local/share/backgrounds` |
 | `nerdfonts_version`, `nerdfonts_families` | Nerd Font release and families |
@@ -120,7 +120,7 @@ Each role has a tag with its name; `libvirt` is an alias for `virtualization`. S
 | devtools | C/C++ and embedded development tools |
 | neovim | Neovim and the external tools its config uses |
 | nerdfonts | Nerd Font families |
-| dotfiles | Dotfiles from a bare git repository (first run only) |
+| dotfiles | Dotfiles cloned once and linked with GNU Stow |
 | theming | Nordic GTK theme, Nordzy icons and cursors, Rubik font, wallpapers |
 | xdg | XDG desktop portals and user directories |
 | sddm | SDDM with the nordlock theme (styled like hyprlock) and keyring unlock at login |
