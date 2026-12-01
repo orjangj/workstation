@@ -1,5 +1,5 @@
 ---
-- name: Ensure C/C++ development tools are installed
+- name: Ensure development tools are installed
   become: true
   ansible.builtin.dnf:
     name: "{{ devtools_packages }}"

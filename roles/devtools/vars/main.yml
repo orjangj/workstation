@@ -11,3 +11,7 @@ devtools_packages:
   - ninja-build
   - openocd
   - valgrind
+  # Formatters and linters are pinned per project (pre-commit hooks, uv dev
+  # dependencies); these run them. `uv tool install` covers ad-hoc tools.
+  - pre-commit
+  - uv
