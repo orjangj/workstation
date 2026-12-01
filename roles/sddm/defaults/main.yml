@@ -1,3 +1,6 @@
 ---
 # Theme directory under /usr/share/sddm/themes; nordlock ships in files/
 sddm_theme: "nordlock"
+# System-wide cursor theme for the greeter; ~/.icons themes (e.g. Nordzy) are not visible to the sddm user
+sddm_cursor_theme: "Adwaita"
+sddm_cursor_size: 24

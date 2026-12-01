@@ -4,6 +4,9 @@
   ansible.builtin.dnf:
     name: "{{ sddm_packages }}"
     state: present
+    # The sddm-wayland-* compositors conflict with each other; allowerasing
+    # swaps out another one (e.g. sddm-wayland-sway from an earlier attempt)
+    allowerasing: true
 
 - name: Install nordlock theme
   become: true
@@ -22,9 +25,14 @@
     # GreeterEnvironment: Qt's software renderer. With the GPU renderer the greeter
     # draws no text after a session logs out (seen on virgl in the Vagrant VM); a
     # static login screen gains nothing from the GPU.
+    # CursorTheme/CursorSize: an unset theme hands weston an empty cursor theme.
+    # On the NVIDIA laptop the weston kiosk greeter still shows no pointer and
+    # takes no pointer input; the theme is fully usable from the keyboard.
     content: |
       [Theme]
       Current={{ sddm_theme }}
+      CursorTheme={{ sddm_cursor_theme }}
+      CursorSize={{ sddm_cursor_size }}
 
       [General]
       InputMethod=

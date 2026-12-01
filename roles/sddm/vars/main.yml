@@ -1,8 +1,9 @@
 ---
 sddm_packages:
   - sddm
-  - sddm-wayland-generic
+  - sddm-wayland-generic  # greeter compositor (weston kiosk); sway refuses NVIDIA's driver
   - qt6-qtdeclarative  # QML runtime for the theme
+  - adwaita-cursor-theme  # greeter pointer (sddm_cursor_theme)
   # Fedora's /etc/pam.d/sddm already calls pam_gnome_keyring; with these installed
   # the login password unlocks the keyring. The Hyprland session must still run
   # `gnome-keyring-daemon --start` (dotfiles autostart) to attach to that daemon.
