@@ -4,3 +4,13 @@
   ansible.builtin.dnf:
     name: "{{ devtools_packages }}"
     state: present
+
+# dumpcap (root:wireshark, mode 0750, with capture capabilities) runs only for
+# the wireshark group: lets Wireshark and tshark capture without sudo
+- name: Ensure user is in the wireshark group
+  become: true
+  ansible.builtin.user:
+    name: "{{ ansible_facts['user_id'] }}"
+    groups: wireshark
+    append: true
+  notify: Reboot required
