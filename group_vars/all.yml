@@ -6,7 +6,7 @@ projects_repos:
   - "orjangj/polar.nvim.git"
 theming_wallpaper_sources:
   - https://github.com/orjangj/wallpapers
-nerdfonts_version: "v3.4.0"
+nerdfonts_version: "v3.5.1"
 nerdfonts_families:
   - Hack    # foot, waybar
   - Ubuntu  # waybar
