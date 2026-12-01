@@ -1,6 +1,8 @@
 ---
 base_packages:
   - bat
+  - bc
+  - bind-utils
   - btop
   - coreutils
   - curl
@@ -17,17 +19,27 @@ base_packages:
   - gzip
   - ImageMagick
   - jq
+  - lsof
   - man-db
+  - man-pages
+  - mtr
+  - nmap-ncat
   - npm
+  - nvme-cli
   - openssl
+  - plocate
   - python3
   - ripgrep
   - rsync
   - tar
+  - tcpdump
   - tio
   - tldr
   - tmux
   - tokei
+  - traceroute
   - tree
   - unzip
+  - vim-enhanced
   - wget
+  - whois

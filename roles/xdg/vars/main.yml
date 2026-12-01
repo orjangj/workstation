@@ -1,6 +1,9 @@
 ---
 xdg_packages:
   - Thunar  # GTK3, themed by Nordic; pulls in tumbler for thumbnails
+  - gvfs-archive  # Thunar: archives, phones (MTP) and SMB shares through gvfs
+  - gvfs-mtp
+  - gvfs-smb
   - xdg-desktop-portal
   - xdg-desktop-portal-gtk
   - xdg-user-dirs

@@ -13,3 +13,7 @@ gpu_packages_nvidia:
   - akmod-nvidia
   - xorg-x11-drv-nvidia
   - libva-nvidia-driver
+
+# Full ffmpeg codecs (H.264/HEVC) for Firefox and other ffmpeg users (RPM Fusion free)
+gpu_packages_codecs:
+  - libavcodec-freeworld

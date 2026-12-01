@@ -10,3 +10,6 @@ hardware_packages:
   - smartmontools
   - upower
   - usbutils
+  - fwupd  # firmware updates from LVFS (fwupdmgr)
+  - microcode_ctl  # Intel CPU microcode
+  - thermald  # Intel thermal management

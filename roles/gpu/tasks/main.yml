@@ -42,6 +42,12 @@
       - "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-{{ ansible_facts['distribution_major_version'] }}.noarch.rpm"
     state: present
 
+- name: Ensure ffmpeg codecs are installed
+  become: true
+  ansible.builtin.dnf:
+    name: "{{ gpu_packages_codecs }}"
+    state: present
+
 - name: Ensure Intel GPU drivers are installed
   become: true
   ansible.builtin.dnf:

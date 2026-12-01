@@ -5,3 +5,8 @@ network_packages:
   # Part of Fedora Workstation, not of a minimal install.
   - "@networkmanager-submodules"
   - NetworkManager-tui  # nmtui: connect to Wi-Fi from a terminal
+  - network-manager-applet  # tray applet and nm-connection-editor
+  - NetworkManager-openconnect  # VPN plugins without the GNOME UI variants
+  - NetworkManager-openvpn
+  - avahi  # mDNS: resolve and browse .local hosts
+  - nss-mdns

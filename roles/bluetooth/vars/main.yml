@@ -1,3 +1,4 @@
 ---
 bluetooth_packages:
   - bluez
+  - pipewire-codec-aptx  # aptX for Bluetooth headsets

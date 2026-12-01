@@ -6,3 +6,6 @@ virtualization_packages:
   - podman
   - quickemu
   - vagrant
+  - distrobox
+  - podman-compose
+  - toolbox

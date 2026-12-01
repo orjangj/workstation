@@ -8,3 +8,8 @@ audio_packages:
   # - pipewire-plugin-jack  # results in conflict?
   - pipewire-pulseaudio
   - wireplumber
+  - pipewire-utils  # pw-cli, pw-top, pw-dump
+  - gstreamer1-plugins-good  # codecs for GStreamer apps (browsers use ffmpeg, see gpu)
+  - gstreamer1-plugins-bad-free
+  - gstreamer1-plugins-ugly-free
+  - gstreamer1-plugin-libav

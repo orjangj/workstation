@@ -11,6 +11,31 @@ devtools_packages:
   - ninja-build
   - openocd
   - valgrind
+  # Embedded and C/C++ build tooling
+  - arm-none-eabi-gcc-cs
+  - arm-none-eabi-gcc-cs-c++
+  - arm-none-eabi-newlib
+  - bear
+  - ccache
+  - clang
+  - dfu-util
+  - doxygen
+  - esptool
+  - gcovr
+  - git-lfs
+  - iwyu
+  - lcov
+  - meson
+  - minicom
+  - ShellCheck
+  # Analysis and reverse engineering
+  - binwalk
+  - cbmc
+  - frama-c
+  - nmap
+  - radare2
+  - splint
+  - wireshark
   # Formatters and linters are pinned per project (pre-commit hooks, uv dev
   # dependencies); these run them. `uv tool install` covers ad-hoc tools.
   - pre-commit
