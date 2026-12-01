@@ -1,6 +1,8 @@
 ---
 xdg_packages:
+  - Thunar  # GTK3, themed by Nordic; pulls in tumbler for thumbnails
   - xdg-desktop-portal
   - xdg-desktop-portal-gtk
   - xdg-user-dirs
   - xdg-utils
+xdg_file_manager: thunar.desktop

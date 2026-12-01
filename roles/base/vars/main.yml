@@ -18,7 +18,6 @@ base_packages:
   - ImageMagick
   - jq
   - man-db
-  - nnn
   - npm
   - openssl
   - python3

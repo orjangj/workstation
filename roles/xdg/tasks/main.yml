@@ -9,3 +9,16 @@
   ansible.builtin.command:
     cmd: xdg-user-dirs-update
     creates: "{{ ansible_facts['user_dir'] }}/.config/user-dirs.dirs"
+
+- name: Read the default file manager
+  ansible.builtin.command:
+    cmd: xdg-mime query default inode/directory
+  register: xdg_file_manager_current
+  changed_when: false
+  check_mode: false
+
+- name: Set the default file manager
+  ansible.builtin.command:
+    cmd: xdg-mime default {{ xdg_file_manager }} inode/directory
+  when: xdg_file_manager_current.stdout != xdg_file_manager
+  changed_when: true
