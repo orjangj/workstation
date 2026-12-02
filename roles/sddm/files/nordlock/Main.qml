@@ -358,23 +358,66 @@ Rectangle {
         }
     }
 
-    // User name, bottom center; opens the user list when there is more than one user
-    Text {
-        id: userLabel
+    // User menu, above the password field
+    Rectangle {
+        id: userPill
         visible: !root.manualUser
+        readonly property bool selectable: root.userNames.length > 1
+        width: userField.width
+        height: userField.height
+        radius: height / 2
         anchors.horizontalCenter: parent.horizontalCenter
-        anchors.bottom: parent.bottom
-        anchors.bottomMargin: 50
-        text: root.user
-        color: config.text
-        opacity: userArea.containsMouse && root.userNames.length > 1 ? 0.75 : 1.0
-        font.family: config.font
-        font.weight: Font.Light
-        font.pointSize: 20
+        anchors.bottom: field.top
+        anchors.bottomMargin: 12
+        color: userArea.containsMouse || userPicker.visible
+               ? Qt.lighter(config.entryBackground, 1.25) : config.entryBackground
+        border.width: 2
+        border.color: config.entryBorder
+        opacity: selectable ? 1.0 : 0.6
+
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: 36
+            anchors.rightMargin: 36
+            horizontalAlignment: Text.AlignHCenter
+            elide: Text.ElideRight
+            text: root.user
+            color: config.text
+            font.family: config.font
+            font.pointSize: 14
+        }
+
+        Canvas {
+            id: chevron
+            visible: userPill.selectable
+            width: 12
+            height: 8
+            anchors.right: parent.right
+            anchors.rightMargin: 20
+            anchors.verticalCenter: parent.verticalCenter
+            property color stroke: config.text
+            onStrokeChanged: requestPaint()
+            onPaint: {
+                var ctx = getContext("2d");
+                ctx.reset();
+                ctx.lineWidth = 2;
+                ctx.lineCap = "round";
+                ctx.lineJoin = "round";
+                ctx.strokeStyle = stroke;
+                ctx.beginPath();
+                ctx.moveTo(1, 1);
+                ctx.lineTo(width / 2, height - 1);
+                ctx.lineTo(width - 1, 1);
+                ctx.stroke();
+            }
+        }
+
         MouseArea {
             id: userArea
             anchors.fill: parent
-            enabled: root.userNames.length > 1
+            enabled: userPill.selectable
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
             onClicked: root.togglePicker(userPicker)
@@ -468,7 +511,7 @@ Rectangle {
         text: "F1"
     }
 
-    // Selected session name beside the cog; opens the session list too
+    // Session name, beside the cog
     Text {
         id: sessionLabel
         anchors.right: cogButton.left
@@ -495,6 +538,14 @@ Rectangle {
         text: "F2"
     }
 
+    KeyHint {
+        visible: userPill.visible && userPill.selectable
+        anchors.left: userPill.right
+        anchors.leftMargin: 10
+        anchors.verticalCenter: userPill.verticalCenter
+        text: "F3"
+    }
+
     // Clicking anywhere outside an open list closes it
     MouseArea {
         anchors.fill: parent
@@ -517,9 +568,10 @@ Rectangle {
 
     PickerList {
         id: userPicker
-        anchors.horizontalCenter: userLabel.horizontalCenter
-        anchors.bottom: userLabel.top
+        anchors.horizontalCenter: userPill.horizontalCenter
+        anchors.bottom: userPill.top
         anchors.bottomMargin: 10
+        width: userPill.width
         items: root.userNames
         current: root.userNames.indexOf(root.user)
         onPicked: function (index) {
