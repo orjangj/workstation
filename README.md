@@ -137,7 +137,8 @@ VERBOSE=v vagrant provision               # verbose output
 DISPLAY_CONSOLE=1 vagrant up              # open the graphical console
 VM_RESOLUTION=1920x1200 vagrant reload    # guest display size (default 1920x1080)
 virt-viewer --connect qemu:///system --attach workstation_fedora  # attach to a running VM
-vagrant rsync                             # copy newer host Hyprland builds into the VM
+vagrant rsync                             # copy newer host Hyprland builds and dotfiles into the VM
+DOTFILES_FROM_GIT=1 vagrant up            # clone dotfiles from GitHub instead of copying the host checkout
 vagrant destroy                           # tear down
 ```
 

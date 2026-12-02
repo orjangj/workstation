@@ -42,6 +42,18 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
       rsync__args: ["--archive", "--delete", "--copy-links"]  # no -z: RPMs are compressed
   end
 
+  # Test the host's dotfiles, uncommitted edits included; the dotfiles role skips cloning
+  dotfiles_dir = ENV['DOTFILES_DIR'] || File.expand_path("~/projects/git/dotfiles")
+  if File.directory?(dotfiles_dir) && !%w[1 true yes].include?(ENV['DOTFILES_FROM_GIT'].to_s.downcase)
+    config.vm.synced_folder dotfiles_dir, "/home/vagrant/projects/git/dotfiles", type: "rsync",
+      owner: "vagrant", group: "vagrant",
+      rsync__args: ["--archive", "--delete", "--filter=:- .gitignore"]
+  end
+
+  # rsync creates the synced folder's parents as root
+  config.vm.provision "projects-owner", type: "shell",
+    inline: "install -d -o vagrant -g vagrant /home/vagrant/projects /home/vagrant/projects/git"
+
   config.vm.define :fedora do |fedora|
     fedora.vm.box = "fedora/44-cloud-base"
     fedora.vm.box_url = "https://download.fedoraproject.org/pub/fedora/linux/releases/44/Cloud/x86_64/images/Fedora-Cloud-Base-Vagrant-libvirt-44-1.7.x86_64.vagrant.libvirt.box"
