@@ -79,4 +79,4 @@ Each role lives in `roles/<name>/` with standard Ansible structure (`tasks/main.
 
 ### VM Testing
 
-The `Vagrantfile` uses the libvirt provider with half host RAM/CPUs, 40GB disk, and SPICE graphics. Set `DISPLAY_CONSOLE=1` to launch virt-viewer. Set `TAGS` to run specific roles.
+The `Vagrantfile` uses the libvirt provider with half host RAM/CPUs, 40GB disk, and SPICE graphics. Set `DISPLAY_CONSOLE=1` to launch virt-viewer. Set `TAGS` to run specific roles. Set `VM_RESOLUTION` (default `1920x1080`) for the guest display size; it applies on the next `vagrant up` or `vagrant reload`.

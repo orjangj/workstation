@@ -7,6 +7,7 @@ vm_name = "fedora"
 playbook = ENV['PLAYBOOK'] || "converge.yml"
 tags = ENV['TAGS']  # unset: run everything
 display = %w[1 true yes].include?(ENV['DISPLAY_CONSOLE'].to_s.downcase)
+vm_width, vm_height = (ENV['VM_RESOLUTION'] || "1920x1080").split("x").map(&:to_i)
 
 host_memory = `grep MemTotal /proc/meminfo`.split[1].to_i / 1024
 # MemTotal shifts by a few MiB between host kernels. A changed v.memory makes
@@ -72,12 +73,15 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
   end
 
   # Runs after vagrant-libvirt defines the domain and before it starts (first boot
-  # included). StartDomain keeps the rendernode attribute when it syncs the XML.
-  if render_node
-    config.trigger.before :"VagrantPlugins::ProviderLibvirt::Action::StartDomain", type: :action do |trigger|
-      trigger.info = "Pinning SPICE GL render node to #{render_node}"
-      trigger.run = { inline: "virt-xml --connect qemu:///system workstation_#{vm_name} --edit --graphics gl.enable=yes,gl.rendernode=#{render_node}" }
-    end
+  # included). StartDomain keeps these settings when it syncs the XML.
+  # The default EDID prefers 1280x800. Resizing to the viewer window needs the
+  # X11-only spice-vdagent, which the weston greeter cannot run.
+  config.trigger.before :"VagrantPlugins::ProviderLibvirt::Action::StartDomain", type: :action do |trigger|
+    trigger.info = "Setting display to #{vm_width}x#{vm_height}" + (render_node ? ", SPICE GL render node to #{render_node}" : "")
+    edit = "virt-xml --connect qemu:///system workstation_#{vm_name} --edit"
+    cmds = ["#{edit} --video xpath1.set=./model/resolution/@x=#{vm_width},xpath2.set=./model/resolution/@y=#{vm_height}"]
+    cmds << "#{edit} --graphics gl.enable=yes,gl.rendernode=#{render_node}" if render_node
+    trigger.run = { inline: "bash -c '#{cmds.join(' && ')}'" }
   end
 
   if display
