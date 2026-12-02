@@ -468,8 +468,28 @@ Rectangle {
         text: "F1"
     }
 
-    KeyHint {
+    // Selected session name beside the cog; opens the session list too
+    Text {
+        id: sessionLabel
         anchors.right: cogButton.left
+        anchors.rightMargin: 12
+        anchors.verticalCenter: cogButton.verticalCenter
+        text: root.sessionNames[root.sessionIndex] || ""
+        color: config.text
+        opacity: sessionArea.containsMouse ? 0.75 : 1.0
+        font.family: config.font
+        font.pointSize: 12
+        MouseArea {
+            id: sessionArea
+            anchors.fill: parent
+            hoverEnabled: true
+            cursorShape: Qt.PointingHandCursor
+            onClicked: root.togglePicker(sessionPicker)
+        }
+    }
+
+    KeyHint {
+        anchors.right: sessionLabel.left
         anchors.rightMargin: 10
         anchors.verticalCenter: cogButton.verticalCenter
         text: "F2"
