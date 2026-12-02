@@ -34,7 +34,6 @@ devtools_packages:
   - frama-c
   - nmap
   - radare2
-  - splint
   - wireshark
   # Formatters and linters are pinned per project (pre-commit hooks, uv dev
   # dependencies); these run them. `uv tool install` covers ad-hoc tools.
