@@ -13,11 +13,11 @@ theming_icon_archives:
     url: >-
       https://github.com/guillaumeboehm/Nordzy-cursors/releases/{{ 'latest/download'
       if theming_nordzy_cursors_version == 'latest' else 'download/' ~ theming_nordzy_cursors_version }}/Nordzy-cursors.tar.gz
-  - name: nordzy-icon
+  - name: "{{ theming_icon_theme | lower }}"
     version: "{{ theming_nordzy_icon_version }}"
     url: >-
       https://github.com/MolassesLover/Nordzy-icon/releases/{{ 'latest/download'
-      if theming_nordzy_icon_version == 'latest' else 'download/' ~ theming_nordzy_icon_version }}/Nordzy.tar.gz
+      if theming_nordzy_icon_version == 'latest' else 'download/' ~ theming_nordzy_icon_version }}/{{ theming_icon_theme }}.tar.gz
 
 theming_interface_settings:
   gtk-theme: "{{ theming_gtk_theme }}"
