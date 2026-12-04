@@ -1,4 +1,5 @@
 ---
 bluetooth_packages:
   - bluez
+  - blueman  # dependant: waybar
   - pipewire-codec-aptx  # aptX for Bluetooth headsets
