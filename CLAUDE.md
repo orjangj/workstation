@@ -60,12 +60,13 @@ vagrant destroy                       # tear down
 
 ### Roles
 
-Each role lives in `roles/<name>/` with standard Ansible structure (`tasks/main.yml`, optional `defaults/` and `vars/`). Active roles in the playbook: base, hardware, network, bluetooth, audio, gpu, firewall, storage, power, hyprland, terminal, virtualization, devtools, neovim, nerdfonts, dotfiles, theming, xdg, sddm, projects.
+Each role lives in `roles/<name>/` with standard Ansible structure (`tasks/main.yml`, optional `defaults/` and `vars/`). Active roles in the playbook: base, hardware, network, bluetooth, audio, gpu, firewall, storage, power, hyprland, terminal, virtualization, gaming, devtools, neovim, nerdfonts, dotfiles, theming, xdg, sddm, projects. Pulled in as a dependency: rpmfusion (by gpu, gaming).
 
 ### Key Patterns
 
 - **Fedora only**: `converge.yml` asserts Fedora 44+ (`ansible_facts['distribution']`, `distribution_major_version`). Ansible comes from the Fedora repos via `bootstrap.sh`. Tasks use `ansible.builtin.dnf`; role package lists are flat lists in `vars/main.yml`
 - **Self-contained roles**: Each role owns all its packages and dependencies
+- **Shared roles**: a role that others need (`rpmfusion`) is not listed in `converge.yml`; dependants pull it in through `meta/main.yml` `dependencies`, so it runs once, before the first dependant, and with that dependant's tags
 - **Hyprland**: Fedora does not ship Hyprland. The hyprland role builds the stack with mock from vendored spec files in `roles/hyprland/files/specs/` into a local dnf repo
 - **User-aware paths**: Uses `ansible_facts['user_dir']` and `ansible_facts['user_id']` (`inject_facts_as_vars = false`, so bare `ansible_*` facts are undefined)
 - **Git clones**: clone GitHub repos over HTTPS (no key needed) and set `remote.origin.pushurl` to SSH on first clone only; later runs leave existing checkouts alone (`update: false`)

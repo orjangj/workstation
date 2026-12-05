@@ -1,0 +1,25 @@
+---
+- name: Ensure distribution GPG keys are installed
+  become: true
+  ansible.builtin.dnf:
+    name: distribution-gpg-keys
+    state: present
+
+# The release RPMs are signed with the RPM Fusion keys that Fedora ships in
+# distribution-gpg-keys; import them so dnf verifies the download.
+- name: Ensure RPM Fusion GPG keys are imported
+  become: true
+  ansible.builtin.rpm_key:
+    key: "/usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-{{ item }}-fedora-{{ ansible_facts['distribution_major_version'] }}"
+    state: present
+  loop:
+    - free
+    - nonfree
+
+- name: Ensure RPM Fusion is enabled
+  become: true
+  ansible.builtin.dnf:
+    name:
+      - "https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-{{ ansible_facts['distribution_major_version'] }}.noarch.rpm"
+      - "https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-{{ ansible_facts['distribution_major_version'] }}.noarch.rpm"
+    state: present

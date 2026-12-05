@@ -1,0 +1,6 @@
+---
+- name: Ensure gaming packages are installed
+  become: true
+  ansible.builtin.dnf:
+    name: "{{ gaming_packages }}"
+    state: present

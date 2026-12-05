@@ -110,13 +110,15 @@ Each role has a tag with its name; `libvirt` is an alias for `virtualization`. S
 | network | NetworkManager with Wi-Fi/Bluetooth/WWAN plugins and nmtui |
 | bluetooth | BlueZ bluetooth stack |
 | audio | PipeWire audio stack with ALSA and PulseAudio compatibility |
-| gpu | Auto-detect GPU vendor (Intel/AMD/NVIDIA) and install drivers; RPM Fusion |
+| rpmfusion | RPM Fusion free and nonfree repositories; a dependency of gpu and gaming |
+| gpu | Auto-detect GPU vendor (Intel/AMD/NVIDIA), install drivers and ffmpeg codecs |
 | firewall | firewalld |
 | storage | SSD TRIM timer and zram compressed swap |
 | power | Power profile management (tuned with tuned-ppd) |
 | hyprland | Hyprland and its tools (hypridle, hyprlock, hyprpaper, waybar, wofi, ...), built locally with mock from `roles/hyprland/files/specs/` |
 | terminal | Terminal emulators (kitty, foot) and bash as login shell |
 | virtualization | QEMU/KVM with virt-manager, Vagrant, Podman, quickemu |
+| gaming | Steam (RPM Fusion nonfree) |
 | devtools | C/C++ and embedded development tools |
 | neovim | Neovim and the external tools its config uses |
 | nerdfonts | Nerd Font families |
