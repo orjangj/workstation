@@ -1,6 +1,6 @@
 ---
 theming_packages:
-  - google-rubik-fonts  # hyprlock and the nordlock SDDM theme use Rubik
+  - google-rubik-fonts  # hyprlock
   - python3-psutil  # community.general.dconf
 
 theming_themes_dir: "{{ ansible_facts['user_dir'] }}/.themes"
