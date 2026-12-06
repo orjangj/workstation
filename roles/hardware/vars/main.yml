@@ -1,5 +1,6 @@
 ---
 hardware_packages:
+  - bolt  # Thunderbolt device authorization (boltctl)
   - dmidecode
   - linux-firmware
   # Wi-Fi, audio (SOF), GPU and other device firmware that linux-firmware does
