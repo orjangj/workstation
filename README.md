@@ -111,12 +111,12 @@ Each role has a tag with its name; `libvirt` is an alias for `virtualization`. S
 | bluetooth | BlueZ bluetooth stack |
 | audio | PipeWire audio stack with ALSA and PulseAudio compatibility |
 | rpmfusion | RPM Fusion free and nonfree repositories; a dependency of gpu and gaming |
-| gpu | Auto-detect GPU vendor (Intel/AMD/NVIDIA), install drivers and ffmpeg codecs |
+| gpu | Auto-detect GPU vendor (Intel/AMD/NVIDIA), install drivers and media codecs |
 | firewall | firewalld on the `public` zone, without ssh (kept in the Vagrant VM) |
 | ssh | ssh client; sshd installed but masked (`ssh_server_enabled`, on in the Vagrant VM) |
 | auth | authselect `local` profile; fingerprint login with `auth_fingerprint` |
 | boot | Plymouth boot splash (also the LUKS passphrase prompt) |
-| storage | SSD TRIM timer and zram compressed swap |
+| storage | SSD TRIM timer, zram compressed swap and compsize |
 | power | Power profile management (tuned with tuned-ppd) |
 | hyprland | Hyprland and its tools (hypridle, hyprlock, hyprpaper, waybar, wofi, ...), built locally with mock from `roles/hyprland/files/specs/` |
 | terminal | Terminal emulators (kitty, foot) and bash as login shell |
@@ -126,7 +126,7 @@ Each role has a tag with its name; `libvirt` is an alias for `virtualization`. S
 | neovim | Neovim and the external tools its config uses |
 | nerdfonts | Nerd Font families |
 | dotfiles | Dotfiles cloned once and linked with GNU Stow |
-| theming | Nordic GTK theme, Nordzy icons and cursors, Rubik font, wallpapers |
+| theming | Nordic GTK theme, Nordzy icons and cursors, Rubik and fallback fonts (emoji, math, CJK), wallpapers |
 | xdg | XDG desktop portals and user directories |
 | sddm | SDDM with the nordlock theme (styled like hyprlock) and keyring unlock at login |
 | projects | Personal GitHub projects in `~/projects/git` |

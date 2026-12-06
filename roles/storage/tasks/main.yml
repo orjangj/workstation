@@ -1,4 +1,10 @@
 ---
+- name: Ensure storage tools are installed
+  become: true
+  ansible.builtin.dnf:
+    name: "{{ storage_packages }}"
+    state: present
+
 - name: Ensure fstrim timer is enabled
   become: true
   ansible.builtin.service:

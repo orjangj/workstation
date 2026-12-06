@@ -8,3 +8,5 @@ neovim_packages:
   - python3-pytest      # neotest-python
   - python3-pytest-cov  # neotest-python runs pytest --cov
   - python3-coverage    # nvim-coverage
+  - python3-neovim      # Python provider
+  - luarocks            # lazy.nvim rockspec dependencies

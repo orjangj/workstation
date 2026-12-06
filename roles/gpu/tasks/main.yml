@@ -20,7 +20,7 @@
     gpu_vendor_amd: "{{ 'AMD/ATI' in gpu_lspci_output.stdout }}"
     gpu_vendor_nvidia: "{{ 'NVIDIA' in gpu_lspci_output.stdout }}"
 
-- name: Ensure ffmpeg codecs are installed
+- name: Ensure media codecs are installed
   become: true
   ansible.builtin.dnf:
     name: "{{ gpu_packages_codecs }}"

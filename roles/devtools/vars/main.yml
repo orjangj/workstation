@@ -1,15 +1,26 @@
 ---
 devtools_packages:
+  - cargo
   - cmake
+  - colordiff
   - clang-tools-extra
   - cppcheck
+  - diffstat
+  - dos2unix
+  - expect
   - flawfinder
   - gcc
   - gcc-c++
   - gdb
+  - gettext
+  - gperf
+  - llvm
   - make
   - ninja-build
   - openocd
+  - patchutils
+  - scdoc
+  - subversion
   - valgrind
   # Embedded and C/C++ build tooling
   - arm-none-eabi-gcc-cs
@@ -25,17 +36,25 @@ devtools_packages:
   - git-lfs
   - iwyu
   - lcov
+  - libasan
+  - libtsan
+  - libubsan
   - meson
   - minicom
   - ShellCheck
   # Analysis and reverse engineering
   - binwalk
+  - bloaty
   - cbmc
+  - cbmc-utils
   - frama-c
+  - glslang
   - nmap
   - radare2
   - wireshark
   # Formatters and linters are pinned per project (pre-commit hooks, uv dev
   # dependencies); these run them. `uv tool install` covers ad-hoc tools.
   - pre-commit
+  - python3-flake8
+  - python3-pip
   - uv

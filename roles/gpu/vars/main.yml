@@ -14,6 +14,9 @@ gpu_packages_nvidia:
   - xorg-x11-drv-nvidia
   - libva-nvidia-driver
 
-# Full ffmpeg codecs (H.264/HEVC) for Firefox and other ffmpeg users (RPM Fusion free)
+# H.264/HEVC and other patented codecs for ffmpeg, GStreamer and HEIF users (RPM Fusion free)
 gpu_packages_codecs:
+  - gstreamer1-plugins-bad-freeworld
+  - gstreamer1-plugins-ugly
   - libavcodec-freeworld
+  - libheif-freeworld

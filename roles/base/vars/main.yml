@@ -1,9 +1,11 @@
 ---
 base_packages:
+  - 7zip-standalone
   - bat
   - bc
   - bind-utils
   - btop
+  - cifs-utils
   - coreutils
   - curl
   - direnv
@@ -12,9 +14,11 @@ base_packages:
   - fd-find
   - firefox
   - fzf
+  - glow
   - gh
   - git
   - git-clang-format
+  - gnupg2-utils
   - google-noto-emoji-fonts
   - gzip
   - ImageMagick
@@ -22,7 +26,9 @@ base_packages:
   - lsof
   - man-db
   - man-pages
+  - moreutils
   - mtr
+  - net-tools
   - nmap-ncat
   - npm
   - nvme-cli

@@ -1,4 +1,7 @@
 ---
+storage_packages:
+  - compsize
+
 storage_zram_packages:
   - zram-generator
   - zram-generator-defaults
