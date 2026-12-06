@@ -46,7 +46,8 @@ hyprland_local_install:
   - xdg-desktop-portal-hyprland
   - uwsm
 
-# User units from the local builds, enabled globally (WantedBy=graphical-session.target)
+# User units enabled globally (WantedBy=graphical-session.target)
 hyprland_session_services:
   - hyprpolkitagent.service
   - hyprsunset.service
+  - swaync.service

@@ -1,12 +1,12 @@
 ---
 hyprland_packages:
   - brightnessctl
-  - dunst
   - grim
   - hypridle
   - hyprlock
   - hyprpaper
   - slurp
+  - SwayNotificationCenter  # notification daemon and panel (swaync)
   - swappy
   - waybar
   - wl-clipboard
