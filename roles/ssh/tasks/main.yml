@@ -1,0 +1,27 @@
+---
+- name: Ensure ssh packages are installed
+  become: true
+  ansible.builtin.dnf:
+    name: "{{ ssh_packages }}"
+    state: present
+
+- name: Ensure sshd is masked
+  become: true
+  ansible.builtin.systemd_service:
+    name: "{{ item }}"
+    enabled: false
+    masked: true
+    state: stopped
+  loop:
+    - sshd.socket
+    - sshd.service
+  when: not ssh_server_enabled
+
+- name: Ensure sshd is enabled and running
+  become: true
+  ansible.builtin.systemd_service:
+    name: sshd.service
+    masked: false
+    enabled: true
+    state: started
+  when: ssh_server_enabled

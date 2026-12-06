@@ -30,6 +30,7 @@
     - { role: audio, tags: audio }
     - { role: gpu, tags: gpu }
     - { role: firewall, tags: firewall }
+    - { role: ssh, tags: ssh }
     - { role: storage, tags: storage }
     - { role: power, tags: power }
     - { role: hyprland, tags: hyprland }

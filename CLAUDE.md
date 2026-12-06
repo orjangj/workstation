@@ -60,7 +60,7 @@ vagrant destroy                       # tear down
 
 ### Roles
 
-Each role lives in `roles/<name>/` with standard Ansible structure (`tasks/main.yml`, optional `defaults/` and `vars/`). Active roles in the playbook: base, hardware, network, bluetooth, audio, gpu, firewall, storage, power, hyprland, terminal, virtualization, gaming, devtools, neovim, nerdfonts, dotfiles, theming, xdg, sddm, projects. Pulled in as a dependency: rpmfusion (by gpu, gaming).
+Each role lives in `roles/<name>/` with standard Ansible structure (`tasks/main.yml`, optional `defaults/` and `vars/`). Active roles in the playbook: base, hardware, network, bluetooth, audio, gpu, firewall, ssh, storage, power, hyprland, terminal, virtualization, gaming, devtools, neovim, nerdfonts, dotfiles, theming, xdg, sddm, projects. Pulled in as a dependency: rpmfusion (by gpu, gaming).
 
 ### Key Patterns
 
