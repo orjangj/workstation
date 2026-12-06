@@ -1,6 +1,8 @@
 ---
 base_packages:
   - 7zip-standalone
+  - acl
+  - bash-completion
   - bat
   - bc
   - bind-utils
@@ -14,15 +16,16 @@ base_packages:
   - fd-find
   - firefox
   - fzf
-  - glow
   - gh
   - git
   - git-clang-format
+  - glow
   - gnupg2-utils
   - google-noto-emoji-fonts
   - gzip
   - ImageMagick
   - jq
+  - logrotate
   - lsof
   - man-db
   - man-pages
@@ -39,8 +42,10 @@ base_packages:
   - remmina
   - ripgrep
   - rsync
+  - systemd-oomd-defaults
   - tar
   - tcpdump
+  - time
   - tio
   - tldr
   - tmux

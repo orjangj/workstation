@@ -1,3 +1,4 @@
 ---
 gaming_packages:
+  - gamemode
   - steam  # RPM Fusion nonfree
