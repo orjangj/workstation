@@ -1,5 +1,5 @@
 Name:           hyprtoolkit
-Version:        0.6.0
+Version:        0.8.0
 Release:        %autorelease -b3
 Summary:        A modern C++ Wayland-native GUI toolkit
 
@@ -57,7 +57,7 @@ Development files for %{name}.
 %license LICENSE
 %doc README.md
 %{_libdir}/lib%{name}.so.%{version}
-%{_libdir}/lib%{name}.so.6
+%{_libdir}/lib%{name}.so.8
 
 %files devel
 %{_includedir}/%{name}/

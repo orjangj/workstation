@@ -1,12 +1,13 @@
 # Hyprland spec files
 
-Copied from https://github.com/sdegler/hyprlandRPM at `c0b4b329925fde640365418c88d9bd4498698184` (2026-11-16).
+Copied from https://github.com/sdegler/hyprlandRPM at `2e718cf8bb10162b322c183ef41c3a1a63f270e0` (2026-12-06).
 
 Changes from upstream:
 
 - `hyprland/hyprland.spec`: from `hyprland-git/hyprland-git.spec` with `Name: hyprland` and the `%global bumpver` line removed (release tarball build instead of git snapshot). `Source5` (libxkbcommon) is only declared for Fedora < 43, where `%prep` uses it. On Fedora 43, `%prep` replaces `std::string::subview` (C++26, missing in GCC 15) in `src/ipc/s1/S1.cpp`.
 - `hyprtoolkit/hyprtoolkit.spec`: removed the commented-out `Patch0` and a duplicate `BuildRequires: pkgconfig(hyprutils)`.
 - `hyprland-guiutils/hyprland-guiutils.spec`: removed the commented-out Qt `BuildRequires`/`Requires` and versioned `Obsoletes: hyprland-qtutils`.
+- `uwsm/uwsm.spec`: version 0.27.3 (sdegler has 0.24.3). Lists the new `%{_libexecdir}/uwsm/` helpers and the fumon preset; `-Dfumon-preset=disabled` keeps fumon off as before.
 
 ## Build generations
 

@@ -1,5 +1,5 @@
 Name:           hyprgraphics
-Version:        0.6.0
+Version:        0.8.0
 Release:        %autorelease -b1
 Summary:        Hyprland graphics / resource utilities
 
@@ -12,6 +12,7 @@ ExcludeArch:    %{ix86}
 
 BuildRequires:  cmake
 BuildRequires:  gcc-c++
+BuildRequires:  giflib-devel
 
 BuildRequires:  pkgconfig(cairo)
 BuildRequires:  pkgconfig(hyprutils)
@@ -57,7 +58,7 @@ Development files for %{name}.
 %files
 %license LICENSE
 %doc README.md
-%{_libdir}/lib%{name}.so.5
+%{_libdir}/lib%{name}.so.7
 %{_libdir}/lib%{name}.so.%{version}
 
 %files devel

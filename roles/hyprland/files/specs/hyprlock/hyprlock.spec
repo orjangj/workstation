@@ -8,6 +8,8 @@ License:        BSD-3-Clause
 URL:            https://github.com/hyprwm/hyprlock
 Source:         %{url}/archive/v%{version}/%{name}-%{version}.tar.gz
 Source:         https://github.com/Kistler-Group/sdbus-cpp/archive/v%{sdbus_version}/sdbus-%{sdbus_version}.tar.gz
+# hyprgraphics 0.8 adds CImage, which clashes with hyprlock's; upstream 5a8cc099, after 0.9.7
+Patch:          hyprgraphics-0.8.patch
 
 # https://fedoraproject.org/wiki/Changes/EncourageI686LeafRemoval
 ExcludeArch:    %{ix86}

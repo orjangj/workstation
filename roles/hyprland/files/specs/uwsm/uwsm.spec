@@ -1,5 +1,5 @@
 Name:           uwsm
-Version:        0.24.3
+Version:        0.27.3
 Release:        %autorelease -b1
 Summary:        Universal Wayland Session Manager
 
@@ -37,7 +37,7 @@ session/XDG autostart management in Systemd-managed environments.
 %autosetup -p1
 
 %build
-%meson -Duuctl=enabled -Dfumon=enabled -Duwsm-app=enabled
+%meson -Duuctl=enabled -Dfumon=enabled -Dfumon-preset=disabled -Duwsm-app=enabled
 %meson_build
 
 %install
@@ -67,6 +67,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %{_bindir}/fumon
 %{_bindir}/uuctl
 %{_datadir}/%{name}/
+%{_libexecdir}/%{name}/
 %{_datadir}/applications/uuctl.desktop
 %{_mandir}/man1/%{name}.1.*
 %{_mandir}/man1/fumon.1.*
@@ -74,6 +75,7 @@ desktop-file-validate %{buildroot}%{_datadir}/applications/*.desktop
 %{_mandir}/man1/uwsm-app.1.*
 %{_mandir}/man3/%{name}-plugins.3.*
 %{_userunitdir}/fumon.service
+%{_userpresetdir}/80-fumon.preset
 %{_userunitdir}/*-graphical.slice
 %{_userunitdir}/wayland-*.service
 %{_userunitdir}/wayland-*.target
