@@ -18,3 +18,15 @@
   ansible.builtin.service:
     name: NetworkManager
     enabled: true
+
+- name: Protect NetworkManager and its Wi-Fi plugin from removal by dnf
+  become: true
+  ansible.builtin.copy:
+    dest: /etc/dnf/protected.d/network.conf
+    content: |
+      # Managed by the workstation network role
+      NetworkManager
+      NetworkManager-wifi
+    owner: root
+    group: root
+    mode: "0644"
