@@ -1,64 +1,80 @@
 ---
-devtools_packages:
-  - bison
-  - cargo
+devtools_packages: >-
+  {{ devtools_packages_c + devtools_packages_debug + devtools_packages_embedded
+  + devtools_packages_analysis + devtools_packages_text + devtools_packages_languages }}
+
+# C/C++ compilers and build systems
+devtools_packages_c:
+  - bear  # compile_commands.json for clangd
+  - bison  # parser generators, e.g. kernel and Zephyr builds
+  - ccache
+  - clang
+  - clang-tools-extra  # clangd, clang-tidy, clang-format
   - cmake
-  - colordiff
   - compiler-rt  # clang -fsanitize runtimes
-  - clang-tools-extra
-  - cppcheck
-  - diffstat
-  - dos2unix
-  - expect
-  - flawfinder
   - flex
   - gcc
   - gcc-c++
-  - gdb
-  - gettext
-  - gperf
+  - iwyu  # include-what-you-use
+  - libasan  # gcc -fsanitize runtimes
+  - libtsan
+  - libubsan
   - llvm
   - make
+  - meson
   - ninja-build
-  - openocd
-  - patch
-  - patchutils
-  - ruby
-  - scdoc
-  - subversion
+
+# Debugging and coverage
+devtools_packages_debug:
+  - gcovr
+  - gdb
+  - lcov
   - valgrind
-  # Embedded and C/C++ build tooling
+
+# Microcontroller toolchains, flashing and serial consoles
+devtools_packages_embedded:
   - arm-none-eabi-gcc-cs
   - arm-none-eabi-gcc-cs-c++
   - arm-none-eabi-newlib
-  - bear
-  - ccache
-  - clang
   - dfu-util
-  - doxygen
   - esptool
-  - gcovr
-  - git-lfs
-  - iwyu
-  - lcov
-  - libasan
-  - libtsan
-  - libubsan
-  - meson
   - minicom
-  - ShellCheck
-  # Analysis and reverse engineering
-  - binwalk
-  - bloaty
-  - cbmc
+  - openocd
+
+# Static analysis, binary inspection and network capture
+devtools_packages_analysis:
+  - binwalk  # firmware image extraction
+  - bloaty  # binary size profiler
+  - cbmc  # bounded model checker
   - cbmc-utils
-  - glslang
+  - cppcheck
+  - flawfinder
   - nmap
   - radare2
   - wireshark
-  # Formatters and linters are pinned per project (pre-commit hooks, uv dev
-  # dependencies); these run them. `uv tool install` covers ad-hoc tools.
+
+# Version control, patches, text and docs
+devtools_packages_text:
+  - colordiff
+  - diffstat
+  - dos2unix
+  - doxygen
+  - expect  # scripts interactive programs
+  - gettext  # envsubst, msgfmt
+  - git-lfs
+  - patch
+  - patchutils  # filterdiff, interdiff
+  - scdoc  # man pages from plain-text markup
+  - ShellCheck
+  - subversion
+
+# Rust, Ruby and Python. Formatters and linters are pinned per project
+# (pre-commit hooks, uv dev dependencies); these run them. `uv tool install`
+# covers ad-hoc tools.
+devtools_packages_languages:
+  - cargo
   - pre-commit
   - python3-flake8
   - python3-pip
+  - ruby
   - uv
