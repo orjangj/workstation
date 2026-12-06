@@ -47,7 +47,6 @@ devtools_packages:
   - bloaty
   - cbmc
   - cbmc-utils
-  - frama-c
   - glslang
   - nmap
   - radare2
