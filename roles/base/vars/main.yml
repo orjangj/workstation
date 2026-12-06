@@ -27,6 +27,7 @@ base_packages:
   - npm
   - nvme-cli
   - openssl
+  - pinentry-gnome3
   - plocate
   - python3
   - ripgrep
