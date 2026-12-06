@@ -115,6 +115,7 @@ Each role has a tag with its name; `libvirt` is an alias for `virtualization`. S
 | firewall | firewalld on the `public` zone, without ssh (kept in the Vagrant VM) |
 | ssh | ssh client; sshd installed but masked (`ssh_server_enabled`, on in the Vagrant VM) |
 | auth | authselect `local` profile; fingerprint login with `auth_fingerprint` |
+| boot | Plymouth boot splash (also the LUKS passphrase prompt) |
 | storage | SSD TRIM timer and zram compressed swap |
 | power | Power profile management (tuned with tuned-ppd) |
 | hyprland | Hyprland and its tools (hypridle, hyprlock, hyprpaper, waybar, wofi, ...), built locally with mock from `roles/hyprland/files/specs/` |

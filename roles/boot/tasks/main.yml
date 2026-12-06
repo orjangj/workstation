@@ -1,0 +1,38 @@
+---
+- name: Ensure the boot splash is installed
+  become: true
+  ansible.builtin.dnf:
+    name: plymouth-system-theme
+    state: present
+
+- name: Read the dracut modules in the initramfs
+  become: true
+  ansible.builtin.command:
+    cmd: lsinitrd --mod
+  register: boot_initramfs_modules
+  changed_when: false
+  check_mode: false
+
+- name: Rebuild the initramfs with the boot splash
+  become: true
+  ansible.builtin.command:
+    cmd: dracut --force --regenerate-all
+  changed_when: true
+  when: "'plymouth' not in boot_initramfs_modules.stdout_lines"
+  notify: Reboot required
+
+- name: Read the default kernel arguments
+  become: true
+  ansible.builtin.command:
+    cmd: grubby --info=DEFAULT
+  register: boot_kernel_info
+  changed_when: false
+  check_mode: false
+
+- name: Enable the boot splash on the kernel command line
+  become: true
+  ansible.builtin.command:
+    cmd: grubby --update-kernel=ALL --args="rhgb quiet"
+  changed_when: true
+  when: "'rhgb' not in boot_kernel_info.stdout"
+  notify: Reboot required

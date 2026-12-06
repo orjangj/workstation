@@ -32,6 +32,7 @@
     - { role: firewall, tags: firewall }
     - { role: ssh, tags: ssh }
     - { role: auth, tags: auth }
+    - { role: boot, tags: boot }
     - { role: storage, tags: storage }
     - { role: power, tags: power }
     - { role: hyprland, tags: hyprland }
