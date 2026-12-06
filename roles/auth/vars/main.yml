@@ -1,0 +1,10 @@
+---
+auth_packages:
+  - authselect
+  - nss-mdns
+
+auth_fingerprint_packages:
+  - fprintd
+  - fprintd-pam
+
+auth_profile_wanted: "local {{ (auth_features + (['with-fingerprint'] if auth_fingerprint else [])) | sort | join(' ') }}"

@@ -1,0 +1,5 @@
+---
+auth_fingerprint: false
+auth_features:
+  - with-silent-lastlog
+  - with-mdns4
