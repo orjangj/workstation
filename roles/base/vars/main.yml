@@ -36,6 +36,7 @@ base_packages:
   - pinentry-gnome3
   - plocate
   - python3
+  - remmina
   - ripgrep
   - rsync
   - tar
