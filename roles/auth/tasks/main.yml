@@ -24,9 +24,6 @@
 - name: Select the authselect profile
   become: true
   ansible.builtin.command:
-    cmd: "authselect select {{ auth_profile_wanted }} --backup=before-auth-role"
+    argv: "{{ ['authselect', 'select'] + auth_profile }}"
   changed_when: true
-  when: >-
-    (auth_profile_current.stdout.split() | first | default(''))
-    ~ ' ' ~ (auth_profile_current.stdout.split()[1:] | sort | join(' '))
-    != auth_profile_wanted
+  when: auth_profile_current.stdout.split() | sort != auth_profile | sort
