@@ -5,6 +5,7 @@ xdg_packages:
   - gvfs-mtp
   - gvfs-smb
   - gnome-disk-utility  # GTK3 (Nordic-themed): format, partition, SMART, write images
+  - udisks2-btrfs  # btrfs subvolumes in gnome-disk-utility
   - qalculate  # qalc: the same calculator in the terminal
   - qalculate-gtk  # GTK3 (Nordic-themed) calculator with unit conversion
   - xdg-desktop-portal
