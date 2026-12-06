@@ -1,14 +1,17 @@
 ---
 devtools_packages:
+  - bison
   - cargo
   - cmake
   - colordiff
+  - compiler-rt  # clang -fsanitize runtimes
   - clang-tools-extra
   - cppcheck
   - diffstat
   - dos2unix
   - expect
   - flawfinder
+  - flex
   - gcc
   - gcc-c++
   - gdb
@@ -18,7 +21,9 @@ devtools_packages:
   - make
   - ninja-build
   - openocd
+  - patch
   - patchutils
+  - ruby
   - scdoc
   - subversion
   - valgrind

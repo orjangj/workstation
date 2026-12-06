@@ -8,6 +8,9 @@ theming_packages:
   - google-noto-sans-cjk-vf-fonts
   - google-noto-serif-cjk-vf-fonts
   - google-rubik-fonts  # hyprlock
+  - liberation-mono-fonts  # metric-compatible Arial, Times, Courier
+  - liberation-sans-fonts
+  - liberation-serif-fonts
   - python3-psutil  # community.general.dconf
 
 theming_themes_dir: "{{ ansible_facts['user_dir'] }}/.themes"
