@@ -21,6 +21,8 @@ hyprland_local_specs:
   - hypridle
   - hyprlock
   - hyprpaper
+  - hyprpolkitagent
+  - hyprsunset
   - xdg-desktop-portal-hyprland
   - uwsm  # not in Fedora repos; runtime dependency of hyprland-uwsm
 
@@ -39,5 +41,12 @@ hyprland_local_install:
   - hypridle
   - hyprlock
   - hyprpaper
+  - hyprpolkitagent  # GUI password prompts for privileged actions
+  - hyprsunset  # blue-light filter
   - xdg-desktop-portal-hyprland
   - uwsm
+
+# User units from the local builds, enabled globally (WantedBy=graphical-session.target)
+hyprland_session_services:
+  - hyprpolkitagent.service
+  - hyprsunset.service

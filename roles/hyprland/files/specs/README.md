@@ -8,6 +8,7 @@ Changes from upstream:
 - `hyprtoolkit/hyprtoolkit.spec`: removed the commented-out `Patch0` and a duplicate `BuildRequires: pkgconfig(hyprutils)`.
 - `hyprland-guiutils/hyprland-guiutils.spec`: removed the commented-out Qt `BuildRequires`/`Requires` and versioned `Obsoletes: hyprland-qtutils`.
 - `uwsm/uwsm.spec`: version 0.27.3 (sdegler has 0.24.3). Lists the new `%{_libexecdir}/uwsm/` helpers and the fumon preset; `-Dfumon-preset=disabled` keeps fumon off as before.
+- `hyprpolkitagent/hyprpolkitagent.spec`: 0.2.0 is built on hyprtoolkit and sdbus-c++, so the Qt and polkit-qt `BuildRequires` and `Requires: hyprland-qt-support` are gone; requires `polkit` instead.
 
 ## Build generations
 
