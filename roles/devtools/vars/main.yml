@@ -60,6 +60,7 @@ devtools_packages_text:
   - dos2unix
   - doxygen
   - expect  # scripts interactive programs
+  - eza
   - gettext  # envsubst, msgfmt
   - git-lfs
   - patch
