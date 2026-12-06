@@ -118,7 +118,7 @@ Each role has a tag with its name; `libvirt` is an alias for `virtualization`. S
 | boot | Plymouth boot splash (also the LUKS passphrase prompt) |
 | storage | SSD TRIM timer, zram compressed swap and compsize |
 | power | Power profile management (tuned with tuned-ppd) |
-| hyprland | Hyprland and its tools (hypridle, hyprlock, hyprpaper, waybar, wofi, ...), built locally with mock from `roles/hyprland/files/specs/` |
+| hyprland | Hyprland and its tools (hypridle, hyprlock, hyprpaper, waybar, rofi, ...), built locally with mock from `roles/hyprland/files/specs/` |
 | terminal | Terminal emulators (kitty, foot) and bash as login shell |
 | virtualization | QEMU/KVM with virt-manager, Vagrant, Podman, quickemu |
 | gaming | Steam (RPM Fusion nonfree) |

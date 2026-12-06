@@ -10,7 +10,7 @@ hyprland_packages:
   - swappy
   - waybar
   - wl-clipboard
-  - wofi
+  - rofi
   - xorg-x11-server-Xwayland
   - qt5-qtwayland
   - qt6-qtwayland
