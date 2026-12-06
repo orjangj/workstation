@@ -5,8 +5,34 @@
     name: "{{ firewall_packages }}"
     state: present
 
-- name: Ensure firewalld is enabled on boot
+- name: Ensure firewalld is enabled and running
   become: true
   ansible.builtin.service:
     name: firewalld
     enabled: true
+    state: started
+
+- name: Read the default firewall zone
+  become: true
+  ansible.builtin.command:
+    cmd: firewall-cmd --get-default-zone
+  register: firewall_current_zone
+  changed_when: false
+  check_mode: false
+
+- name: Set the default firewall zone
+  become: true
+  ansible.builtin.command:
+    cmd: "firewall-cmd --set-default-zone={{ firewall_default_zone }}"
+  changed_when: true
+  when: firewall_current_zone.stdout != firewall_default_zone
+
+- name: Remove services from the default firewall zone
+  become: true
+  ansible.posix.firewalld:
+    zone: "{{ firewall_default_zone }}"
+    service: "{{ item }}"
+    state: disabled
+    permanent: true
+    immediate: true
+  loop: "{{ firewall_removed_services }}"

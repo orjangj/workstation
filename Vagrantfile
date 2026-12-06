@@ -128,5 +128,7 @@ Vagrant.configure(VAGRANTFILE_API_VERSION) do |config|
     ansible.playbook = playbook
     ansible.verbose = "#{ENV['VERBOSE']}"
     ansible.tags = tags if tags
+    # Vagrant manages the VM over ssh
+    ansible.extra_vars = { firewall_removed_services: [] }
   end
 end

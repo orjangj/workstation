@@ -1,0 +1,5 @@
+---
+# firewalld picks its initial zone from the edition: Workstation's opens 1025-65535
+firewall_default_zone: public
+firewall_removed_services:
+  - ssh

@@ -112,7 +112,7 @@ Each role has a tag with its name; `libvirt` is an alias for `virtualization`. S
 | audio | PipeWire audio stack with ALSA and PulseAudio compatibility |
 | rpmfusion | RPM Fusion free and nonfree repositories; a dependency of gpu and gaming |
 | gpu | Auto-detect GPU vendor (Intel/AMD/NVIDIA), install drivers and ffmpeg codecs |
-| firewall | firewalld |
+| firewall | firewalld on the `public` zone, without ssh (kept in the Vagrant VM) |
 | storage | SSD TRIM timer and zram compressed swap |
 | power | Power profile management (tuned with tuned-ppd) |
 | hyprland | Hyprland and its tools (hypridle, hyprlock, hyprpaper, waybar, wofi, ...), built locally with mock from `roles/hyprland/files/specs/` |
