@@ -51,3 +51,4 @@ hyprland_session_services:
   - hyprpolkitagent.service
   - hyprsunset.service
   - swaync.service
+  - waybar.service
