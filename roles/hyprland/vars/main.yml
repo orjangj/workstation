@@ -1,10 +1,12 @@
 ---
 hyprland_packages:
   - brightnessctl
+  - cliphist  # clipboard history, picked from rofi
   - grim
   - hypridle
   - hyprlock
   - hyprpaper
+  - qalculate  # qalc, the floating calculator
   - slurp
   - SwayNotificationCenter  # notification daemon and panel (swaync)
   - swappy
