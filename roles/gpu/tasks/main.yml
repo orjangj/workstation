@@ -90,7 +90,7 @@
 
 # Hybrid laptops (Intel + NVIDIA): power the dGPU down in s2idle suspend (S0ix,
 # off by default). Runtime D3 at idle needs no option on Ampere and newer (the
-# default 0x03 enables it), but kernel 7.3 breaks it in the driver's probe:
+# default 0x03 enables it); on kernel 7.3 it needs driver 620.85.02 or newer:
 # https://github.com/NVIDIA/open-gpu-kernel-modules/issues/1507
 # The modules load from the root filesystem (RPM Fusion keeps them out of the
 # initramfs), so a reboot applies it.
