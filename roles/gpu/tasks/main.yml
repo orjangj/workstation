@@ -72,6 +72,22 @@
   changed_when: false
   when: gpu_vendor_nvidia and gpu_nvidia_module.rc != 0
 
+# dnf's reboot hint (needs-restarting, waybar's reboot module) covers the kernel
+# but not the out-of-tree driver. The kmod-nvidia-<kernel> name changes with
+# each kernel, so list the packages that update with every driver release.
+- name: Suggest a reboot after NVIDIA driver updates
+  become: true
+  ansible.builtin.copy:
+    dest: /etc/dnf/suggest-reboot.d/nvidia.conf
+    content: |
+      # Managed by the workstation gpu role
+      akmod-nvidia
+      xorg-x11-drv-nvidia
+    owner: root
+    group: root
+    mode: "0644"
+  when: gpu_vendor_nvidia
+
 # Hybrid laptops (Intel + NVIDIA): power the dGPU down in s2idle suspend (S0ix,
 # off by default). Runtime D3 at idle needs no option on Ampere and newer (the
 # default 0x03 enables it), but kernel 7.3 breaks it in the driver's probe:
