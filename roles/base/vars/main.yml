@@ -16,6 +16,10 @@ base_packages:
   - fastfetch
   - fd-find
   - firefox
+  # AppImages: the old runtime loads libfuse.so.2 and calls
+  # fusermount; the new static runtime needs any fusermount
+  - fuse
+  - fuse-libs
   - fzf
   - gh
   - git
