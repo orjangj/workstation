@@ -99,7 +99,35 @@ Each role has a tag with its name; `libvirt` is an alias for `virtualization`. S
 
 **Updates.** Re-running the playbook is safe. It installs missing packages and pinned versions, but does not upgrade the system (`sudo dnf upgrade`) and does not pull the dotfiles or other cloned repos; pull those yourself. Hyprland updates go through the vendored spec files, see `roles/hyprland/files/specs/README.md`.
 
-**Fedora release upgrade.** Run `make check-upgrade` and build Hyprland for the new release before `dnf system-upgrade`; the steps are in the specs README.
+## Fedora release upgrade
+
+The package lists and the Vagrant box follow one Fedora release. Move them to the new release first, test in the VM, then upgrade the laptop. The examples below upgrade to Fedora 46.
+
+### Before
+
+1. Run `make check-upgrade`, which checks the next release by default. It lists the packages the new release no longer has; drop or replace them in the role's `vars/main.yml`.
+2. Build Hyprland for the new release, as described in `roles/hyprland/files/specs/README.md`. Fedora does not ship Hyprland, and the upgrade fails while the local repo has no build for the new release.
+3. Point the `Vagrantfile` at the new release's cloud box, then `vagrant destroy` and `vagrant up`. Check that the login screen, a Hyprland login and waybar work.
+4. Leave room in `/boot` for the new kernel. Remove the oldest kernels with `sudo dnf remove $(dnf repoquery --installonly --latest-limit=-1 -q)`.
+5. Run `sudo dnf upgrade --refresh` and reboot, so the upgrade starts from an up-to-date system with a working NVIDIA module.
+
+### Upgrade
+
+```bash
+sudo dnf system-upgrade download --releasever=46
+sudo dnf offline reboot
+```
+
+The machine reboots into the upgrade, and once more into the new release. Have the disk passphrase ready.
+
+### After
+
+1. Run `make converge`.
+2. Run `sudo remove-retired-packages` to remove packages the new release dropped, and `sudo rpmconf -a` to merge `.rpmnew` config files.
+3. Check the NVIDIA module with `modinfo -F version nvidia`; akmods builds it in the background on the first boot.
+4. If the release moves Python to a new version (for example 3.14 to 3.15), reinstall the Python tools installed with uv. `uv tool list --show-python` shows each tool's Python; run `uv tool install --reinstall <tool>` for each. Recreate project virtualenvs the same way (`uv venv` or `uv sync`). Tools that ship a binary, such as ruff, keep working.
+
+A tool's virtualenv links to the Python it was created with, for example `/usr/bin/python3.14`. The upgrade removes that interpreter, so the tool fails to start until it is reinstalled.
 
 ## Roles
 
