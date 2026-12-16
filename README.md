@@ -125,9 +125,9 @@ The machine reboots into the upgrade, and once more into the new release. Have t
 1. Run `make converge`.
 2. Run `sudo remove-retired-packages` to remove packages the new release dropped, and `sudo rpmconf -a` to merge `.rpmnew` config files.
 3. Check the NVIDIA module with `modinfo -F version nvidia`; akmods builds it in the background on the first boot.
-4. If the release moves Python to a new version (for example 3.14 to 3.15), reinstall the Python tools installed with uv. `uv tool list --show-python` shows each tool's Python; run `uv tool install --reinstall <tool>` for each. Recreate project virtualenvs the same way (`uv venv` or `uv sync`). Tools that ship a binary, such as ruff, keep working.
+4. If the release moves Python to a new version (for example 3.14 to 3.15), reinstall every tool installed with uv with `uv tool upgrade --all --reinstall`. Recreate project virtualenvs the same way (`uv venv` or `uv sync`).
 
-A tool's virtualenv links to the Python it was created with, for example `/usr/bin/python3.14`. The upgrade removes that interpreter, so the tool fails to start until it is reinstalled.
+A tool's virtualenv runs `/usr/bin/python`, which now starts the new Python, while its packages are still installed for the old one. Python tools such as mypy then fail with `No module named 'mypy'`. A tool that ships a binary, such as ruff, still runs, but `uv tool list` and `uv tool upgrade` can no longer find its package.
 
 ## Roles
 
