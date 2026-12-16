@@ -1,9 +1,6 @@
 ---
 xdg_packages:
   - Thunar  # GTK3, themed by Nordic; pulls in tumbler for thumbnails
-  - gvfs-archive  # Thunar: archives, phones (MTP) and SMB shares through gvfs
-  - gvfs-mtp
-  - gvfs-smb
   - gnome-disk-utility  # GTK3 (Nordic-themed): format, partition, SMART, write images
   - udisks2-btrfs  # btrfs subvolumes in gnome-disk-utility
   - qalculate  # qalc: the same calculator in the terminal
